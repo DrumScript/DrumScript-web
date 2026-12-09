@@ -1,23 +1,20 @@
 ./DrumScript-web
 ├── .github
-│   └── workflows
-│       └── deploy.yml
 ├── .gitignore
+├── LICENSE
+├── README.md
 ├── assets
-│   ├── drumscript_pattern_sentryio__style__12.webp
-│   ├── logo_dark.png
-│   ├── logo_dark.svg
-│   ├── logo_light.png
-│   └── logo_light.svg
 ├── index.html
 ├── js
 │   ├── audio-io.js
 │   ├── feature-detect.js
 │   ├── main.js
-│   └── pyodide-worker.js
-├── LICENSE
-├── README.md
+│   ├── pyodide-worker.js
+│   ├── separate-worker.js
+│   ├── separate.js
+│   └── version.js
+├── separate.html
 ├── styles.css
 └── tree.txt
 
-5 directories, 16 files
+4 directories, 14 files
