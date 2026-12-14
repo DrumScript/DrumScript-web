@@ -1,7 +1,7 @@
-# DrumScript Web
+# DrumScript-web
 
 <!--date_added:tues-10-nov-2026-->
-<!--date_updated: weds-09-dec-2026-->
+<!--date_updated: sun-13-dec-2026-->
 
 *In development*
 >
@@ -18,6 +18,7 @@ Free browser-based drum transcription and tempo detection. Powered by the [DrumS
   - [Separate Drums](#separate-drums-separatehtml)
 - [Development](#development)
   - [Background pattern](#background-pattern)
+  - [Browser support](#browser-support)
 - [Deployment](#deployment)
 - [Issues](#issues)
 - [Credits](#credits)
@@ -32,6 +33,8 @@ Free browser-based drum transcription and tempo detection. Powered by the [DrumS
 - **Separate Drums** -- extract a drum stem and a backing track (drums removed) from a full mix, as WAV or MP3
 - Light and dark mode (the choice is shared across both pages)
 - The DrumScript version in use is shown in the footer
+- About and FAQ pages, linked from the footer of every page
+- Memory from each run is released afterwards, and when the page is closed
 
 ---
 
@@ -43,7 +46,9 @@ Free browser-based drum transcription and tempo detection. Powered by the [DrumS
 ├── .gitignore
 ├── LICENSE
 ├── README.md
+├── about.html
 ├── assets
+├── faq.html
 ├── index.html
 ├── js
 │   ├── audio-io.js
@@ -68,6 +73,7 @@ Free browser-based drum transcription and tempo detection. Powered by the [DrumS
 1. You upload a WAV or MP3 drum stem in your browser.
 2. Pyodide (Python compiled to WebAssembly) loads the real `drumscript` package from PyPI at runtime.
 3. All processing happens locally -- nothing is uploaded to a server.
+4. After each run, the Python variables and output files from that run are removed and the garbage collector runs.
 
 DrumScript is deterministic and uses no machine learning: the same drum audio always gives the same result.
 
@@ -85,6 +91,7 @@ Notes:
 - With WebGPU, separation takes roughly as long as the track. Without it, it can take several times longer.
 - It uses a lot of memory, so other apps may slow down while it runs.
 - If the outputs would clip, both are turned down by the same amount; the results show by how much.
+- The worker is terminated after each run, which frees the model and its memory.
 
 ---
 
@@ -112,6 +119,12 @@ Set in `styles.css` and the SVG files in `assets/`:
 - **Strength** -- `--pattern-opacity` (one per theme)
 - **Icon colour** -- the `fill` value in `assets/pattern_dark.svg` and `assets/pattern_light.svg`
 - **Plain centre area** -- `--pattern-mask` in `:root`
+
+---
+
+### Browser support
+
+Recent desktop versions of Chrome, Edge, Firefox and Safari. See the "Browsers and devices" section of `faq.html` for details.
 
 ---
 

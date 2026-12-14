@@ -1,9 +1,13 @@
 ./DrumScript-web
 ├── .github
+│   └── workflows
+│       └── deploy.yml
 ├── .gitignore
 ├── LICENSE
 ├── README.md
+├── about.html
 ├── assets
+├── faq.html
 ├── index.html
 ├── js
 │   ├── audio-io.js
@@ -17,4 +21,4 @@
 ├── styles.css
 └── tree.txt
 
-4 directories, 14 files
+5 directories, 17 files
