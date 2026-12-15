@@ -18,6 +18,7 @@ Free browser-based drum transcription and tempo detection. Powered by the [DrumS
   - [Separate Drums](#separate-drums-separatehtml)
 - [Development](#development)
   - [Background pattern](#background-pattern)
+  - [Visit counting](#visit-counting)
   - [Browser support](#browser-support)
 - [Deployment](#deployment)
 - [Issues](#issues)
@@ -35,6 +36,7 @@ Free browser-based drum transcription and tempo detection. Powered by the [DrumS
 - The DrumScript version in use is shown in the footer
 - About and FAQ pages, linked from the footer of every page
 - Memory from each run is released afterwards, and when the page is closed
+- Visits and actions are counted with [GoatCounter](https://gc.zgo.at/count.js), without cookies or audio data
 
 ---
 
@@ -119,6 +121,12 @@ Set in `styles.css` and the SVG files in `assets/`:
 - **Strength** -- `--pattern-opacity` (one per theme)
 - **Icon colour** -- the `fill` value in `assets/pattern_dark.svg` and `assets/pattern_light.svg`
 - **Plain centre area** -- `--pattern-mask` in `:root`
+
+---
+
+### Visit counting
+
+Each page loads GoatCounter's `count.js` from `https://drumscript-web.goatcounter.com/count`. `js/main.js` and `js/separate.js` record these events with `goatcounter.count()`: `tempo-complete`, `tempo-error`, `transcribe-complete`, `transcribe-error`, `download-pdf`, `download-json`, `download-mid`, `separation-complete`, `separation-error`, `download-drums-wav`, `download-backing-wav`, `download-drums-mp3` and `download-backing-mp3`. No audio, file names or results are sent. Visits from `localhost` are not counted.
 
 ---
 
