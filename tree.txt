@@ -22,3 +22,895 @@
 └── tree.txt
 
 5 directories, 17 files
+.
+├── .DS_Store
+├── .archive
+│   ├── .DS_Store
+│   ├── .github__archive
+│   │   ├── .DS_Store
+│   │   └── deploy_yml__github__Archive
+│   │       └── deploy__INITIAL__.yml
+│   ├── README_md__archive
+│   │   ├── README.md
+│   │   ├── README__INITIAL.md
+│   │   ├── README__backup1__BEFORE_ABOUT_FAQ_MEMORY_AND_UI_FIXES__mon14december2026.md
+│   │   ├── README__backup1__BEFORE_COPYING_CLAUDE_FIRST_VERSION__FML__fri13nov2026.md
+│   │   ├── README__backup1__BEFORE_UPDATE__weds09dec2026.md
+│   │   ├── README__backup2__AFTER_COPYING_CLAUDE_FIRST_VERSION__FML__fri13nov2026.md
+│   │   ├── README__backup2____weds09dec2026.md
+│   │   ├── README__backup3____weds09dec2026.md
+│   │   └── README__backup4____weds09dec2026.md
+│   ├── _gitignore__archive
+│   │   ├── .gitignore__INITIAL__CLAUDE__tues10nov2026
+│   │   ├── .gitignore__backup1__FIRST_COMMIT__tues10nov2026
+│   │   └── .gitignore__backup2__FIRST_COMMIT__tues10nov2026
+│   ├── about_html__archive
+│   │   ├── about.html
+│   │   └── about.html__INITIAL__mon14december2026
+│   ├── assets__archive
+│   │   ├── .DS_Store
+│   │   ├── drumscript_pattern_sentryio__style__12.png
+│   │   ├── drumscript_pattern_sentryio__style__12.webp
+│   │   ├── drumscript_pattern_sentryio__style__12_light_.png
+│   │   ├── drumscript_pattern_sentryio__style__12_light_.webp
+│   │   ├── favicon_svg__archive
+│   │   │   ├── favicon__INITIAL__CLAUDE__fri11december2026.svg
+│   │   │   ├── favicon__backup1__sun13dec2026.svg
+│   │   │   └── favicon__backup2__sun13dec2026.svg
+│   │   ├── logo_dark_png__archive
+│   │   │   ├── logo_dark.png
+│   │   │   ├── logo_dark__INITIAL__.png
+│   │   │   └── logo_dark__backup1__BEFORE_REMOVING_BACKGROUND__fri11dec2026.svg
+│   │   ├── logo_dark_svg__archive
+│   │   │   ├── logo_dark.svg
+│   │   │   ├── logo_dark__backup1__fri11dec2026.svg
+│   │   │   └── logo_dark__backup2__BEFORE_REMOVING_BACKGROUND__fri11dec2026.svg
+│   │   ├── logo_light_png__archive
+│   │   │   ├── logo_light.png
+│   │   │   ├── logo_light__INITIAL__.png
+│   │   │   ├── logo_light__NEW1__.png
+│   │   │   ├── logo_light__backup1__fri11dec2026.png
+│   │   │   ├── logo_light__backup2__BEFORE__REMOVING_BORDER_AND_SHIT__fri11dec2026.png
+│   │   │   └── logo_light__backup3__AFTER__REMOVING_BORDER_AND_SHIT__fri11dec2026.png
+│   │   ├── logo_light_svg__archive
+│   │   │   ├── logo_light.svg
+│   │   │   ├── logo_light__backup1__BEFORE__REMOVING_BORDER_AND_SHIT__fri11dec2026.svg
+│   │   │   └── logo_light__backup2__BEFORE__REMOVING_BORDER_AND_SHIT__fri11dec2026.svg
+│   │   ├── pattern_dark_svg__archive
+│   │   │   ├── pattern_dark__INITIAL.svg
+│   │   │   ├── pattern_dark__backup1__fri11dec2026.svg
+│   │   │   ├── pattern_dark__backup2__fri11dec2026.svg
+│   │   │   └── pattern_dark__backup3__grey__fri11dec2026.svg
+│   │   ├── pattern_light_svg__archive
+│   │   │   ├── pattern_light__INITIAL__fri11dec2026.svg
+│   │   │   ├── pattern_light__backup1__fri11dec2026.svg
+│   │   │   ├── pattern_light__backup2__fri11dec2026.svg
+│   │   │   ├── pattern_light__backup3__fri11dec2026.svg
+│   │   │   ├── pattern_light__backup4__fri11dec2026.svg
+│   │   │   └── pattern_light__backup5__fri11dec2026.svg
+│   │   ├── pattern_tile_dark_png__archive
+│   │   │   └── pattern_tile_dark.png
+│   │   └── pattern_tile_light_png__archive
+│   │       └── pattern_tile_light.png
+│   ├── audio-io_js__archive
+│   │   ├── audio-io__INITIAL.js
+│   │   └── audio-io__backup1__BEFORE_CLAUDE_5.5_CHANGE_SWITCH__fri13nov2026.js
+│   ├── faq_js__archive
+│   │   ├── faq.html
+│   │   └── faq.html__INITIAL__mon14dec2026
+│   ├── index_html__archive
+│   │   ├── .DS_Store
+│   │   ├── index.html
+│   │   ├── index__ backup4__tues08dec2026.html
+│   │   ├── index__INITIAL__CLAUDE__tues10nov2026.html
+│   │   ├── index__backup1__BEFORE_ABOUT_FAQ_MEMORY_AND_UI_FIXES__mon14december2026.html
+│   │   ├── index__backup1__BEFORE_CHANGING_INDEXHMTLDRUMSCRIPT-UI_TO_DRUMSCRIPT-WEB_AGAIN__sun15dec2026.html
+│   │   ├── index__backup1__BEFORE_CHANGING_TITLE_MESSING_AROUND__fri11dec2026.html
+│   │   ├── index__backup1__BEFORE_CLAUDE_5.5_SWITCH_CHANGES__fri13nov2026.html
+│   │   ├── index__backup1__BEFORE_REMOVING_TIMESIG6:8_FROM_UI_AND_PYODIDE__mon30november2026.html
+│   │   ├── index__backup1__LATEST__before_demucs_web_integration__mon07december2026.html
+│   │   ├── index__backup1__sun13dec2026.html
+│   │   ├── index__backup1__tues08dec2026.html
+│   │   ├── index__backup1__tues10nov2026.html
+│   │   ├── index__backup2_DRUMSCRIPT_UI_AFTER_CHANGING_TITLE_MESSING_AROUND__fri11dec2026.html
+│   │   ├── index__backup2__BEFORE_CHANGING_INDEXHMTLDRUMSCRIPT-UI_TO_DRUMSCRIPT-WEB_AGAIN__sun15dec2026.html
+│   │   ├── index__backup2__tues08dec2026.html
+│   │   ├── index__backup2__tues10nov2026.html
+│   │   ├── index__backup3__BEFORE_ADDING_FAVICON__fri11dec26.html
+│   │   ├── index__backup3__BEFORE_CHANGING_INDEXHMTLDRUMSCRIPT-UI_TO_DRUMSCRIPT-WEB_AGAIN__sun15dec2026.html
+│   │   ├── index__backup3__tues08dec2026.html
+│   │   └── index__backup3__tues10nov2026.html
+│   ├── js__archive
+│   │   ├── .DS_Store
+│   │   ├── feature-detect_js__archive
+│   │   │   ├── feature-detect__INITIAL__fri20december2026.js
+│   │   │   └── feature-detect__backup1__mon14december2026.js
+│   │   ├── main_js__archive
+│   │   │   ├── main__backup1__BEFORE_ABOUT_FAQ_MEMORY_AND_UI_FIXES__mon14december2026.js
+│   │   │   ├── main__backup1__fri12nov2026.js
+│   │   │   ├── main__backup1__tues08dec2026.js
+│   │   │   ├── main__backup1__tues15dec2026.js
+│   │   │   └── main__backup2__BEFORE_CLAUDE_5.5_CHANGES_SWITCH__fri12nov2026.js
+│   │   ├── pyodide_worker_js__archive
+│   │   │   ├── pyodide-worker__BEFORE_REMOVING_TIMESIG6:8_FROM_UI_AND_PYODIDE__mon30november2026.js
+│   │   │   ├── pyodide-worker__INITIAL__tues10nov2026.js
+│   │   │   ├── pyodide-worker__backup10__tues10nov2026.js
+│   │   │   ├── pyodide-worker__backup11__tues10nov2026.js
+│   │   │   ├── pyodide-worker__backup12__tues10nov2026.js
+│   │   │   ├── pyodide-worker__backup13__tues10nov2026.js
+│   │   │   ├── pyodide-worker__backup14__tues10nov2026.js
+│   │   │   ├── pyodide-worker__backup15__tues10nov2026.js
+│   │   │   ├── pyodide-worker__backup1__BEFORE_ABOUT_FAQ_MEMORY_AND_UI_FIXES__mon14december2026.js
+│   │   │   ├── pyodide-worker__backup1__BEFORE_CLAUDE_5.5CHANGES_SWITCH__fri23nov2026.js
+│   │   │   ├── pyodide-worker__backup1__PYODIDE_WORKER__CHANGE__mon30november2026.js
+│   │   │   ├── pyodide-worker__backup1__sun06dec2026.js
+│   │   │   ├── pyodide-worker__backup1__thurs12nov2026.js
+│   │   │   ├── pyodide-worker__backup1__tues08dec2026.js
+│   │   │   ├── pyodide-worker__backup1__tues10nov2026.js
+│   │   │   ├── pyodide-worker__backup1__weds11nov2026.js
+│   │   │   ├── pyodide-worker__backup2__BEST_SO_FAR__weds11nov2026.js
+│   │   │   ├── pyodide-worker__backup2__PYODIDE_WORKER__CHANGE__mon30november2026.js
+│   │   │   ├── pyodide-worker__backup2__sun06dec2026.js
+│   │   │   ├── pyodide-worker__backup2__tues10nov2026.js
+│   │   │   ├── pyodide-worker__backup3__LATEST__FUCKING_CORRECT_YAYAYAY__sun06dec2026.js
+│   │   │   ├── pyodide-worker__backup3__LATEST__WORKS__PYODIDE_WORKER__CHANGE__mon30november2026.js
+│   │   │   ├── pyodide-worker__backup3__WORKS_WITH_OPETH_BUT_CORRECT_TEMPO__weds11nov2026.js
+│   │   │   ├── pyodide-worker__backup3__WORKS_WITH_OPETH_BUT_INCORRECT_TEMPO__weds11nov2026.js
+│   │   │   ├── pyodide-worker__backup3__tues10nov2026.js
+│   │   │   ├── pyodide-worker__backup4__CORRECT__LATEST__weds11nov2026.js
+│   │   │   ├── pyodide-worker__backup4__LATEST__WORKS__PYODIDE_WORKER__CHANGE__mon30november2026.js
+│   │   │   ├── pyodide-worker__backup4__tues10nov2026.js
+│   │   │   ├── pyodide-worker__backup5__tues10nov2026.js
+│   │   │   ├── pyodide-worker__backup6__tues10nov2026.js
+│   │   │   ├── pyodide-worker__backup7__tues10nov2026.js
+│   │   │   ├── pyodide-worker__backup8__tues10nov2026.js
+│   │   │   └── pyodide-worker__backup9__tues10nov2026.js
+│   │   ├── separate-worker__js__archive
+│   │   │   ├── separate-worker__INITIAL__sun06dec2026.js
+│   │   │   ├── separate-worker__backup1__BEFORE_ABOUT_FAQ_MEMORY_AND_UI_FIXES__mon14december2026.js
+│   │   │   ├── separate-worker__backup1__tues08dec2026.js
+│   │   │   └── separate-worker__backup2__tues08dec2026.js
+│   │   ├── separate_js__archive
+│   │   │   ├── separate_js__INITIAL__sun06dec2026.js
+│   │   │   ├── separate_js__backup1__mon13dec2026.js
+│   │   │   ├── separate_js__backup1__tues08dec2026.js
+│   │   │   ├── separate_js__backup1__tues15dec2026.js
+│   │   │   └── separate_js__backup2__tues08dec2026.js
+│   │   └── version_js__archive
+│   │       ├── .DS_Store
+│   │       ├── version__INITIAL__tues08dec2026.js
+│   │       ├── version__backup1__BEFORE_ABOUT_FAQ_MEMORY_AND_UI_FIXES__mon14december2026.js
+│   │       └── version__backup1__tues08dec2026.js
+│   ├── separate_html__root__archive
+│   │   ├── .DS_Store
+│   │   ├── separate.html
+│   │   ├── separate__INITIAL__sun06december2026.html
+│   │   ├── separate__backup1__BEFORE_ABOUT_FAQ_MEMORY_AND_UI_FIXES__mon14december2026.html
+│   │   ├── separate__backup1__BEFORE_ADDING_FAVICON__fri11dec2026.html
+│   │   ├── separate__backup1__BEFORE_CHANGING_INDEXHMTLDRUMSCRIPT-UI_TO_DRUMSCRIPT-WEB_AGAIN__sun15dec2026.html
+│   │   ├── separate__backup1__sun13dec2026.html
+│   │   ├── separate__backup1__tues08december2026.html
+│   │   ├── separate__backup2__BEFORE_CHANGING_INDEXHMTLDRUMSCRIPT-UI_TO_DRUMSCRIPT-WEB_AGAIN__sun15dec2026.html
+│   │   ├── separate__backup2___sun15dec2026.html
+│   │   ├── separate__backup2__tues08december2026.html
+│   │   ├── separate__backup3 __tues08december2026.html
+│   │   ├── separate__backup3__DRUMSCRIPT-UI_TO_DRUMSCRIPT-WEB_AGAIN__sun15dec2026.html
+│   │   ├── separate__backup4__tues08december2026.html
+│   │   └── separate__backup5__tues08december2026.html
+│   ├── styles_css__archive
+│   │   ├── styles.css
+│   │   ├── styles__INITIAL__CLAUDE__tues10nov2026.css
+│   │   ├── styles__backup1__BEFORE_ABOUT_FAQ_MEMORY_AND_UI_FIXES__mon14december2026.css
+│   │   ├── styles__backup1__BEFORE_CLAUDE_5.5._CHANGES__SWITCH__fri13no2026.css
+│   │   ├── styles__backup1__BEFORE_MY_OWN_EDITS_PLAY_AROUND__weds09dec2026.css
+│   │   ├── styles__backup1__LATEST__before_demucs_web_integration__mon07december2026.css
+│   │   ├── styles__backup1__pattern-size__500px__fri11dec2026.css
+│   │   ├── styles__backup1__tues08dec2026.css
+│   │   ├── styles__backup1__tues10nov2026.css
+│   │   ├── styles__backup2__LATEST__weds09dec2026.css
+│   │   ├── styles__backup2__pattern-size__3000px__fri11dec2026.css
+│   │   ├── styles__backup2__tues08dec2026.css
+│   │   ├── styles__backup2__tues10nov2026.css
+│   │   ├── styles__backup3__BEFORE_FIXING_BACKGROUND_SENTRYIO__tues08dec2026.css
+│   │   ├── styles__backup3__pattern-size__3000px__BEFORE_AMENDING_TILING__fri11dec2026.css
+│   │   ├── styles__backup4__AFTER_FIXING_BACKGROUND_SENTRYIO__tues08dec2026.css
+│   │   ├── styles__backup4__pattern-size__3000px__AFTER_AMENDING_TILING__fri11dec2026.css
+│   │   ├── styles__backup5__AFTER_FIXING_BACKGROUND_SENTRYIO__tues08dec2026.css
+│   │   ├── styles__backup5__latest__fri11dec2026.css
+│   │   ├── styles__backup6__AFTER_FIXING_BACKGROUND_SENTRYIO__tues08dec2026.css
+│   │   ├── styles__backup6__latest__fri11dec2026.css
+│   │   ├── styles__backup7__VERY_SMALL_BACKGROUND_ICONS__tues08dec2026.css
+│   │   ├── styles__backup7__latest__fri11dec2026.css
+│   │   ├── styles__backup8__BEFORE_LAYOUT_CHGS__fri11dec2026.css
+│   │   ├── styles__backup8__tues08december2026.css
+│   │   └── styles__backup9___fri11dec2026.css
+│   └── tree_txt__Archive
+│       ├── tree__INITIAL.txt
+│       ├── tree__INITIAL__CLAUDE__tues10nov2026.txt
+│       └── tree__backup1__LATEST__weds09dec2026.txt
+├── .development
+│   ├── .DS_Store
+│   ├── COMMANDS
+│   ├── _amend_styles_css_commands
+│   ├── _amend_styles_css_commands.pdf
+│   ├── _goatCounter
+│   │   ├── Gmail - Welcome to GoatCounter!.pdf
+│   │   ├── GoatCounter documentation.pdf
+│   │   ├── GoatCounter – open source web analytics.pdf
+│   │   ├── credentials
+│   │   ├── goatCounter1.png
+│   │   ├── goatCounter2.png
+│   │   └── goatCounter3.png
+│   ├── _knowledge_base
+│   │   ├── .DS_Store
+│   │   └── claude
+│   │       ├── .DS_Store
+│   │       └── CLAUDE__drumscript-web__Pyodide__webGPU_ONNX_WASM__integration__RESUMED__sun06december2026
+│   │           ├── .DS_Store
+│   │           ├── CLAUDE__drumscript-web__Pyodide__webGPU_ONNX_WASM__integration__RESUMED__thurs03december2026
+│   │           │   ├── .DS_Store
+│   │           │   ├── CLAUDE__drumscript-web__Pyodide__webGPU_ONNX_WASM__integration__RESUMED__mon30november2026
+│   │           │   │   ├── .DS_Store
+│   │           │   │   ├── CLAUDE__drumscript-web__Pyodide__webGPU_ONNX_WASM__integration__RESUMED__fri13nov2026
+│   │           │   │   │   ├── .DS_Store
+│   │           │   │   │   ├── _ARCHIVE
+│   │           │   │   │   │   ├── .DS_Store
+│   │           │   │   │   │   ├── drumscript-web-fix___FUCKYOUCLAUDE_YOU_SNEAKY_FUCKER__fr13nov2026.bundle
+│   │           │   │   │   │   ├── drumscript-web-v1--weds11nov2026
+│   │           │   │   │   │   │   ├── .DS_Store
+│   │           │   │   │   │   │   ├── .github
+│   │           │   │   │   │   │   │   └── workflows
+│   │           │   │   │   │   │   │       └── deploy.yml
+│   │           │   │   │   │   │   ├── .gitignore
+│   │           │   │   │   │   │   ├── README.md
+│   │           │   │   │   │   │   ├── drumscript-web-v1.zip
+│   │           │   │   │   │   │   ├── index.html
+│   │           │   │   │   │   │   ├── js
+│   │           │   │   │   │   │   │   ├── audio-io.js
+│   │           │   │   │   │   │   │   ├── feature-detect.js
+│   │           │   │   │   │   │   │   ├── main.js
+│   │           │   │   │   │   │   │   └── pyodide-worker.js
+│   │           │   │   │   │   │   └── styles.css
+│   │           │   │   │   │   ├── test_transcription.csv
+│   │           │   │   │   │   └── transcription2.csv
+│   │           │   │   │   ├── _comparison_files_outputs_
+│   │           │   │   │   │   ├── .DS_Store
+│   │           │   │   │   │   └── thu29october2026__orchestration_outputs__AFTER__TESTING_LEAD_IN_TIME__CLAUDE_FOR_MISSING_BEGINNER1_FIRST_DRUM_NOTE__FEAT_IMPROVE-SCORE-GENERATION__all-files__9
+│   │           │   │   │   │       ├── 65bpm_iron_man_actual_transcription.json
+│   │           │   │   │   │       ├── 65bpm_iron_man_actual_transcription.mid
+│   │           │   │   │   │       ├── 65bpm_iron_man_actual_transcription.pdf
+│   │           │   │   │   │       ├── Drum-music-notation.jpg
+│   │           │   │   │   │       ├── The Great Old Ones - My Love For The Stars (Cthulhu Fhtagn) [FULL AUDIO]_transcription.json
+│   │           │   │   │   │       ├── The Great Old Ones - My Love For The Stars (Cthulhu Fhtagn) [FULL AUDIO]_transcription.mid
+│   │           │   │   │   │       ├── The Great Old Ones - My Love For The Stars (Cthulhu Fhtagn) [FULL AUDIO]_transcription.pdf
+│   │           │   │   │   │       ├── crash__201_bronze__16_crash_edge_transcription.json
+│   │           │   │   │   │       ├── crash__201_bronze__16_crash_edge_transcription.mid
+│   │           │   │   │   │       ├── crash__201_bronze__16_crash_edge_transcription.pdf
+│   │           │   │   │   │       ├── drumscript_full_review.txt
+│   │           │   │   │   │       ├── hatclosed__201_bronze__14_hi-hat_closed_transcription.json
+│   │           │   │   │   │       ├── hatclosed__201_bronze__14_hi-hat_closed_transcription.mid
+│   │           │   │   │   │       ├── hatclosed__201_bronze__14_hi-hat_closed_transcription.pdf
+│   │           │   │   │   │       ├── hatopen__201_bronze__13_hi-hat_open_transcription.json
+│   │           │   │   │   │       ├── hatopen__201_bronze__13_hi-hat_open_transcription.mid
+│   │           │   │   │   │       ├── hatopen__201_bronze__13_hi-hat_open_transcription.pdf
+│   │           │   │   │   │       ├── high_tom_phat_transcription.json
+│   │           │   │   │   │       ├── high_tom_phat_transcription.mid
+│   │           │   │   │   │       ├── high_tom_phat_transcription.pdf
+│   │           │   │   │   │       ├── kick_0006_transcription.json
+│   │           │   │   │   │       ├── kick_0006_transcription.mid
+│   │           │   │   │   │       ├── kick_0006_transcription.pdf
+│   │           │   │   │   │       ├── low_tom_phat_transcription.json
+│   │           │   │   │   │       ├── low_tom_phat_transcription.mid
+│   │           │   │   │   │       ├── low_tom_phat_transcription.pdf
+│   │           │   │   │   │       ├── manifest.json
+│   │           │   │   │   │       ├── mid_tom_phat_transcription.json
+│   │           │   │   │   │       ├── mid_tom_phat_transcription.mid
+│   │           │   │   │   │       ├── mid_tom_phat_transcription.pdf
+│   │           │   │   │   │       ├── ride__2002__20_deep_full_ride_edge_transcription.json
+│   │           │   │   │   │       ├── ride__2002__20_deep_full_ride_edge_transcription.mid
+│   │           │   │   │   │       ├── ride__2002__20_deep_full_ride_edge_transcription.pdf
+│   │           │   │   │   │       ├── snare_0007_transcription.json
+│   │           │   │   │   │       ├── snare_0007_transcription.mid
+│   │           │   │   │   │       ├── snare_0007_transcription.pdf
+│   │           │   │   │   │       ├── test_transcription.json
+│   │           │   │   │   │       ├── test_transcription.mid
+│   │           │   │   │   │       └── test_transcription.pdf
+│   │           │   │   │   ├── _drumscript-web__Pyodide__webGPU_ONNX_WASM__integration__RESUMED__thurs12nov2026
+│   │           │   │   │   │   ├── .DS_Store
+│   │           │   │   │   │   ├── CLAUDE__drumscript-web__Pyodide__webGPU_ONNX_WASM__integration__RESUMED__weds11nov2026
+│   │           │   │   │   │   │   ├── .DS_Store
+│   │           │   │   │   │   │   ├── CLAUDE__drumscript-web__Pyodide__webGPU_ONNX_WASM__integration__RESUMED__tues10nov2026
+│   │           │   │   │   │   │   │   ├── .DS_Store
+│   │           │   │   │   │   │   │   ├── CLAUDE__drumscript__webGPU__ONNX_WASM__integration__RESUMED__thurs25june2026__part1
+│   │           │   │   │   │   │   │   │   ├── .DS_Store
+│   │           │   │   │   │   │   │   │   ├── app.yml
+│   │           │   │   │   │   │   │   │   ├── audio-io.js
+│   │           │   │   │   │   │   │   │   ├── demucs-chunking.js
+│   │           │   │   │   │   │   │   │   ├── demucs-worker.js
+│   │           │   │   │   │   │   │   │   ├── docs.yml
+│   │           │   │   │   │   │   │   │   ├── feature-detect.js
+│   │           │   │   │   │   │   │   │   ├── index.html
+│   │           │   │   │   │   │   │   │   ├── main.js
+│   │           │   │   │   │   │   │   │   ├── pyodide-worker.js
+│   │           │   │   │   │   │   │   │   ├── styles.css
+│   │           │   │   │   │   │   │   │   ├── webGPU__ONNX_WASM__integration__RESUMED__thurs25june2026.md
+│   │           │   │   │   │   │   │   │   ├── webGPU__ONNX_WASM__integration__RESUMED__thurs25june2026.pdf
+│   │           │   │   │   │   │   │   │   ├── webGPU__ONNX_WASM__integration__RESUMED__thurs25june2026.zip
+│   │           │   │   │   │   │   │   │   └── webGPU__ONNX_WASM__integration__thurs14may2026__RESUMED__weds24june2026__OLD_FILES
+│   │           │   │   │   │   │   │   │       ├── .DS_Store
+│   │           │   │   │   │   │   │   │       ├── [AS SHARED WITH CLAUDE WESS 24 JUNE 2026]--webGPU__ONNX_WASM__integration__thurs14may2026__RESUMED__weds24june2026.zip
+│   │           │   │   │   │   │   │   │       ├── backgrounds_FINAL__webp_png__copy
+│   │           │   │   │   │   │   │   │       │   ├── drumscript_pattern_sentryio__style__11.png
+│   │           │   │   │   │   │   │   │       │   ├── drumscript_pattern_sentryio__style__11.webp
+│   │           │   │   │   │   │   │   │       │   ├── drumscript_pattern_sentryio__style__12.png
+│   │           │   │   │   │   │   │   │       │   ├── drumscript_pattern_sentryio__style__12.webp
+│   │           │   │   │   │   │   │   │       │   ├── drumscript_pattern_sentryio__style__5.png
+│   │           │   │   │   │   │   │   │       │   ├── drumscript_pattern_sentryio__style__5.webp
+│   │           │   │   │   │   │   │   │       │   ├── drumscript_pattern_sentryio__style__8.png
+│   │           │   │   │   │   │   │   │       │   └── drumscript_pattern_sentryio__style__8.webp
+│   │           │   │   │   │   │   │   │       ├── full_webGPU_ONNX_DrumScript_deployment_claude__sat09may2026__1
+│   │           │   │   │   │   │   │   │       │   ├── .DS_Store
+│   │           │   │   │   │   │   │   │       │   ├── README.md
+│   │           │   │   │   │   │   │   │       │   ├── app.yml
+│   │           │   │   │   │   │   │   │       │   ├── audio-io.js
+│   │           │   │   │   │   │   │   │       │   ├── demucs-worker.js
+│   │           │   │   │   │   │   │   │       │   ├── docs.yml
+│   │           │   │   │   │   │   │   │       │   ├── favicon.svg
+│   │           │   │   │   │   │   │   │       │   ├── feature-detect.js
+│   │           │   │   │   │   │   │   │       │   ├── full_webGPU_ONNX_DrumScript_deployment_claude__sat09may2026__1.zip
+│   │           │   │   │   │   │   │   │       │   ├── index.html
+│   │           │   │   │   │   │   │   │       │   ├── main.js
+│   │           │   │   │   │   │   │   │       │   ├── pyodide-worker.js
+│   │           │   │   │   │   │   │   │       │   └── styles.css
+│   │           │   │   │   │   │   │   │       ├── full_webGPU_ONNX_DrumScript_deployment_claude__sat09may2026__2
+│   │           │   │   │   │   │   │   │       │   ├── README.md
+│   │           │   │   │   │   │   │   │       │   ├── app.yml
+│   │           │   │   │   │   │   │   │       │   ├── audio-io.js
+│   │           │   │   │   │   │   │   │       │   ├── demucs-chunking.js
+│   │           │   │   │   │   │   │   │       │   ├── demucs-worker.js
+│   │           │   │   │   │   │   │   │       │   ├── docs.yml
+│   │           │   │   │   │   │   │   │       │   ├── feature-detect.js
+│   │           │   │   │   │   │   │   │       │   ├── full_webGPU_ONNX_DrumScript_deployment_claude__sat09may2026__2.zip
+│   │           │   │   │   │   │   │   │       │   ├── index.html
+│   │           │   │   │   │   │   │   │       │   ├── logo-dark.svg
+│   │           │   │   │   │   │   │   │       │   ├── logo-light.svg
+│   │           │   │   │   │   │   │   │       │   ├── main.js
+│   │           │   │   │   │   │   │   │       │   ├── pyodide-worker.js
+│   │           │   │   │   │   │   │   │       │   └── styles.css
+│   │           │   │   │   │   │   │   │       ├── full_webGPU_ONNX_DrumScript_deployment_claude__sat09may2026__3
+│   │           │   │   │   │   │   │   │       │   ├── EXPORT_RUNBOOK.md
+│   │           │   │   │   │   │   │   │       │   ├── README.md
+│   │           │   │   │   │   │   │   │       │   ├── demucs-worker.js
+│   │           │   │   │   │   │   │   │       │   ├── export_demucs_onnx.py
+│   │           │   │   │   │   │   │   │       │   └── full_webGPU_ONNX_DrumScript_deployment_claude__sat09may2026__3.zip
+│   │           │   │   │   │   │   │   │       ├── full_webGPU_ONNX_DrumScript_deployment_claude__sat09may2026__ALL.md
+│   │           │   │   │   │   │   │   │       ├── full_webGPU_ONNX_DrumScript_deployment_claude__sat09may2026__ALL.pdf
+│   │           │   │   │   │   │   │   │       ├── logos_FINAL__webp_png_svg__copy
+│   │           │   │   │   │   │   │   │       │   ├── logo_drumscript_alt_1.png
+│   │           │   │   │   │   │   │   │       │   ├── logo_drumscript_alt_1.svg
+│   │           │   │   │   │   │   │   │       │   ├── logo_drumscript_alt_1.webp
+│   │           │   │   │   │   │   │   │       │   ├── logo_drumscript_alt_2.png
+│   │           │   │   │   │   │   │   │       │   ├── logo_drumscript_alt_2.svg
+│   │           │   │   │   │   │   │   │       │   ├── logo_drumscript_alt_2.webp
+│   │           │   │   │   │   │   │   │       │   ├── logo_drumscript_alt_3.png
+│   │           │   │   │   │   │   │   │       │   ├── logo_drumscript_alt_3.svg
+│   │           │   │   │   │   │   │   │       │   ├── logo_drumscript_alt_3.webp
+│   │           │   │   │   │   │   │   │       │   ├── logo_drumscript_alt_4.png
+│   │           │   │   │   │   │   │   │       │   ├── logo_drumscript_alt_4.svg
+│   │           │   │   │   │   │   │   │       │   ├── logo_drumscript_alt_4.webp
+│   │           │   │   │   │   │   │   │       │   ├── logo_drumscript_dark.png
+│   │           │   │   │   │   │   │   │       │   ├── logo_drumscript_dark.svg
+│   │           │   │   │   │   │   │   │       │   ├── logo_drumscript_dark.webp
+│   │           │   │   │   │   │   │   │       │   ├── logo_drumscript_grey.png
+│   │           │   │   │   │   │   │   │       │   ├── logo_drumscript_grey.svg
+│   │           │   │   │   │   │   │   │       │   ├── logo_drumscript_grey.webp
+│   │           │   │   │   │   │   │   │       │   ├── logo_drumscript_light.png
+│   │           │   │   │   │   │   │   │       │   ├── logo_drumscript_light.webp
+│   │           │   │   │   │   │   │   │       │   ├── logo_drumscript_multi.png
+│   │           │   │   │   │   │   │   │       │   └── logo_drumscript_multi.webp
+│   │           │   │   │   │   │   │   │       ├── webGPU__ONNX_WASM__integration__thurs14may2026__RESUMED__weds24june2026.zip
+│   │           │   │   │   │   │   │   │       └── which claude model is best for coding - Google Search.pdf
+│   │           │   │   │   │   │   │   └── drumscript-web-v1--files-1
+│   │           │   │   │   │   │   │       ├── .DS_Store
+│   │           │   │   │   │   │   │       ├── .github
+│   │           │   │   │   │   │   │       │   └── workflows
+│   │           │   │   │   │   │   │       │       └── deploy.yml
+│   │           │   │   │   │   │   │       ├── .gitignore
+│   │           │   │   │   │   │   │       ├── README.md
+│   │           │   │   │   │   │   │       ├── assets
+│   │           │   │   │   │   │   │       │   └── .DS_Store
+│   │           │   │   │   │   │   │       ├── drumscript-web-v1--files-1.zip
+│   │           │   │   │   │   │   │       ├── index.html
+│   │           │   │   │   │   │   │       ├── index__INITIAL__CLAUDE__tues10nov2026.html
+│   │           │   │   │   │   │   │       ├── index__NEW1__CLAUDE__tues10nov2026.html
+│   │           │   │   │   │   │   │       ├── js
+│   │           │   │   │   │   │   │       │   ├── audio-io.js
+│   │           │   │   │   │   │   │       │   ├── feature-detect.js
+│   │           │   │   │   │   │   │       │   ├── main.js
+│   │           │   │   │   │   │   │       │   ├── pyodide-worker.js
+│   │           │   │   │   │   │   │       │   ├── pyodide-worker__INITIAL__CLAUDE__tues10nov2026.js
+│   │           │   │   │   │   │   │       │   ├── pyodide-worker__NEW1-__tues10nov2026.js
+│   │           │   │   │   │   │   │       │   ├── pyodide-worker__NEW1__tues10nov2026.js
+│   │           │   │   │   │   │   │       │   ├── pyodide-worker__NEW2__tues10nov2026.js
+│   │           │   │   │   │   │   │       │   ├── pyodide-worker__NEW3__tues10nov2026.js
+│   │           │   │   │   │   │   │       │   ├── pyodide-worker__NEW4__tues10nov2026.js
+│   │           │   │   │   │   │   │       │   ├── pyodide-worker__NEW5__tues10nov2026.js
+│   │           │   │   │   │   │   │       │   ├── pyodide-worker__NEW6__tues10nov2026.js
+│   │           │   │   │   │   │   │       │   ├── pyodide-worker__NEW7__tues10nov2026.js
+│   │           │   │   │   │   │   │       │   ├── pyodide-worker__NEW8__tues10nov2026.js
+│   │           │   │   │   │   │   │       │   └── pyodide-worker__NEW9__tues10nov2026.js
+│   │           │   │   │   │   │   │       ├── styles.css
+│   │           │   │   │   │   │   │       └── styles__INITIAL__CLAUDE__tues10nov2026.css
+│   │           │   │   │   │   │   ├── pyodide-worker__NEW1__CLAUDE__weds11nov2026.js
+│   │           │   │   │   │   │   ├── pyodide-worker__NEW2__CLAUDE__weds11nov2026.js
+│   │           │   │   │   │   │   └── pyodide-worker__NEW3__FUCKING_TEMPO_DETECTION_WORKED_ON_OPETH_YEAH_YEAHCLAUDE__weds11nov2026.js
+│   │           │   │   │   │   ├── DrumScript-main.zip
+│   │           │   │   │   │   ├── Project.logicx
+│   │           │   │   │   │   │   ├── Alternatives
+│   │           │   │   │   │   │   │   └── 000
+│   │           │   │   │   │   │   │       ├── DisplayState.plist
+│   │           │   │   │   │   │   │       ├── DisplayStateArchive
+│   │           │   │   │   │   │   │       ├── MetaData.plist
+│   │           │   │   │   │   │   │       ├── PreviewMovie.mp4
+│   │           │   │   │   │   │   │       ├── ProjectData
+│   │           │   │   │   │   │   │       ├── Undo Data.nosync
+│   │           │   │   │   │   │   │       └── WindowImage.jpg
+│   │           │   │   │   │   │   ├── Media
+│   │           │   │   │   │   │   │   └── Audio Files
+│   │           │   │   │   │   │   └── Resources
+│   │           │   │   │   │   │       └── ProjectInformation.plist
+│   │           │   │   │   │   ├── pyodide-worker__NEW1__CLAUDE__thurs12nov2026.js
+│   │           │   │   │   │   └── test_transcription__E2E_outputs.pdf
+│   │           │   │   │   ├── _results
+│   │           │   │   │   │   ├── .DS_Store
+│   │           │   │   │   │   ├── test_wav__transcribe_results_fri13nov2026_3
+│   │           │   │   │   │   │   ├── .DS_Store
+│   │           │   │   │   │   │   ├── _REFERENCE_FROM_TRANSCRIPTION_RESULTS_2
+│   │           │   │   │   │   │   │   ├──  comparison__inter-onset_intervals_test_Wav.csv
+│   │           │   │   │   │   │   │   ├──  comparison__inter-onset_intervals_test_Wav.xlsx
+│   │           │   │   │   │   │   │   ├── SUCCESS2.png
+│   │           │   │   │   │   │   │   ├── SoCal.wav
+│   │           │   │   │   │   │   │   ├── comparison.xlsx
+│   │           │   │   │   │   │   │   ├── comparison_inter-onset_interval.png
+│   │           │   │   │   │   │   │   ├── test_transcription_inter-onset_ntervals.png
+│   │           │   │   │   │   │   │   ├── transcription.json
+│   │           │   │   │   │   │   │   ├── transcription.mid
+│   │           │   │   │   │   │   │   ├── transcription2.json
+│   │           │   │   │   │   │   │   ├── transcription2.mid
+│   │           │   │   │   │   │   │   └── transcription2_inter-onset_ntervals.png
+│   │           │   │   │   │   │   ├── transcription.json
+│   │           │   │   │   │   │   └── transcription.mid
+│   │           │   │   │   │   ├── test_wav__transcribe_results_thurs12nov2026_2
+│   │           │   │   │   │   │   ├──  comparison__inter-onset_intervals_test_Wav.csv
+│   │           │   │   │   │   │   ├──  comparison__inter-onset_intervals_test_Wav.xlsx
+│   │           │   │   │   │   │   ├── SUCCESS2.png
+│   │           │   │   │   │   │   ├── SoCal.wav
+│   │           │   │   │   │   │   ├── comparison.xlsx
+│   │           │   │   │   │   │   ├── comparison_inter-onset_interval.png
+│   │           │   │   │   │   │   ├── test_transcription.csv
+│   │           │   │   │   │   │   ├── test_transcription_inter-onset_ntervals.png
+│   │           │   │   │   │   │   ├── transcription.json
+│   │           │   │   │   │   │   ├── transcription.mid
+│   │           │   │   │   │   │   ├── transcription2.csv
+│   │           │   │   │   │   │   ├── transcription2.json
+│   │           │   │   │   │   │   ├── transcription2.mid
+│   │           │   │   │   │   │   └── transcription2_inter-onset_ntervals.png
+│   │           │   │   │   │   └── test_wav__transcribe_results_thurs12nov2026__1
+│   │           │   │   │   │       ├── SUCCESS_TRANSCRIBE_1.png
+│   │           │   │   │   │       ├── transcription.json
+│   │           │   │   │   │       └── transcription.mid
+│   │           │   │   │   ├── _static__screenshots_dev
+│   │           │   │   │   │   ├── .DS_Store
+│   │           │   │   │   │   ├── FUCKING_SUCCESS!!.png
+│   │           │   │   │   │   ├── SUCCESS_TEMPO_1.png
+│   │           │   │   │   │   ├── SUCCESS_TEMPO_2.png
+│   │           │   │   │   │   ├── SUCCESS_TEMPO_3.png
+│   │           │   │   │   │   ├── Screenshot 2026-11-10 at 22.21.26.png
+│   │           │   │   │   │   ├── Screenshot 2026-11-10 at 22.21.44.png
+│   │           │   │   │   │   ├── Screenshot 2026-11-10 at 22.24.19.png
+│   │           │   │   │   │   ├── Screenshot 2026-11-10 at 22.31.56 copy.png
+│   │           │   │   │   │   ├── Screenshot 2026-11-10 at 22.31.56.png
+│   │           │   │   │   │   ├── Screenshot 2026-11-10 at 22.33.21 copy.png
+│   │           │   │   │   │   ├── Screenshot 2026-11-10 at 22.33.21.png
+│   │           │   │   │   │   ├── Screenshot 2026-11-10 at 22.37.30.png
+│   │           │   │   │   │   ├── Screenshot 2026-11-10 at 22.37.33.png
+│   │           │   │   │   │   ├── Screenshot 2026-11-10 at 22.39.06.png
+│   │           │   │   │   │   ├── Screenshot 2026-11-10 at 22.42.09.png
+│   │           │   │   │   │   ├── Screenshot 2026-11-10 at 22.47.19.png
+│   │           │   │   │   │   ├── Screenshot 2026-11-10 at 22.54.52.png
+│   │           │   │   │   │   ├── Screenshot 2026-11-10 at 23.00.35.png
+│   │           │   │   │   │   ├── Screenshot 2026-11-10 at 23.02.43.png
+│   │           │   │   │   │   ├── Screenshot 2026-11-10 at 23.05.36.png
+│   │           │   │   │   │   ├── Screenshot 2026-11-10 at 23.09.49.png
+│   │           │   │   │   │   ├── Screenshot 2026-11-10 at 23.15.01.png
+│   │           │   │   │   │   ├── Screenshot 2026-11-10 at 23.15.57.png
+│   │           │   │   │   │   ├── Screenshot 2026-11-10 at 23.17.24.png
+│   │           │   │   │   │   ├── Screenshot 2026-11-10 at 23.22.16.png
+│   │           │   │   │   │   ├── Screenshot 2026-11-10 at 23.25.08.png
+│   │           │   │   │   │   ├── Screenshot 2026-11-10 at 23.28.33.png
+│   │           │   │   │   │   ├── Screenshot 2026-11-10 at 23.32.15.png
+│   │           │   │   │   │   ├── Screenshot 2026-11-10 at 23.32.20.png
+│   │           │   │   │   │   ├── Screenshot 2026-11-10 at 23.35.08.png
+│   │           │   │   │   │   ├── Screenshot 2026-11-10 at 23.37.29.png
+│   │           │   │   │   │   ├── Screenshot 2026-11-10 at 23.42.08.png
+│   │           │   │   │   │   ├── Screenshot 2026-11-11 at 10.23.43.png
+│   │           │   │   │   │   ├── Screenshot 2026-11-11 at 10.44.47.png
+│   │           │   │   │   │   ├── Screenshot 2026-11-11 at 10.50.38.png
+│   │           │   │   │   │   ├── THE_TWILIGHT_IS_MY_ROBE__1.png
+│   │           │   │   │   │   ├── image.png
+│   │           │   │   │   │   └── transcribe1.png
+│   │           │   │   │   ├── drumscript-web-changes--files-1
+│   │           │   │   │   │   ├── .DS_Store
+│   │           │   │   │   │   ├── drumscript-web-changes--files-1.zip
+│   │           │   │   │   │   ├── index.html
+│   │           │   │   │   │   ├── js
+│   │           │   │   │   │   │   ├── audio-io.js
+│   │           │   │   │   │   │   ├── main.js
+│   │           │   │   │   │   │   └── pyodide-worker.js
+│   │           │   │   │   │   └── styles.css
+│   │           │   │   │   ├── test_transcription.json
+│   │           │   │   │   └── test_transcription.mid
+│   │           │   │   ├── DrumScript-web-main.zip
+│   │           │   │   ├── DrumScript-web.zip
+│   │           │   │   ├── test_wav__1
+│   │           │   │   │   ├── Screenshot 2026-11-30 at 19.55.06.png
+│   │           │   │   │   ├── Screenshot 2026-11-30 at 19.56.35.png
+│   │           │   │   │   ├── Screenshot 2026-11-30 at 19.56.45.png
+│   │           │   │   │   ├── pyodide-worker.js
+│   │           │   │   │   ├── transcription.json
+│   │           │   │   │   └── transcription.mid
+│   │           │   │   ├── test_wav__2
+│   │           │   │   │   ├── Screenshot 2026-11-30 at 20.03.51.png
+│   │           │   │   │   ├── Screenshot 2026-11-30 at 20.05.14.png
+│   │           │   │   │   ├── pyodide-worker.js
+│   │           │   │   │   ├── transcription.json
+│   │           │   │   │   └── transcription.mid
+│   │           │   │   ├── test_wav__AFTER_REMOVING_6-8_TS__4
+│   │           │   │   │   ├── .DS_Store
+│   │           │   │   │   ├── 3-4
+│   │           │   │   │   │   ├── transcription.json
+│   │           │   │   │   │   ├── transcription.mid
+│   │           │   │   │   │   └── transcription.pdf
+│   │           │   │   │   ├── 4-4
+│   │           │   │   │   │   ├── Screenshot 2026-11-30 at 20.36.49.png
+│   │           │   │   │   │   ├── Screenshot 2026-11-30 at 20.37.09.png
+│   │           │   │   │   │   ├── transcription.json
+│   │           │   │   │   │   ├── transcription.mid
+│   │           │   │   │   │   └── transcription.pdf
+│   │           │   │   │   ├── 4-4.zip
+│   │           │   │   │   ├── Screenshot 2026-11-30 at 20.38.20.png
+│   │           │   │   │   ├── index.html
+│   │           │   │   │   ├── pyodide-worker.js
+│   │           │   │   │   ├── transcription.json
+│   │           │   │   │   ├── transcription.mid
+│   │           │   │   │   └── transcription.pdf
+│   │           │   │   ├── test_wav__BEFORE_REMOVING_6-8_TS__3
+│   │           │   │   │   ├── .DS_Store
+│   │           │   │   │   ├── 3-4
+│   │           │   │   │   │   ├── Screenshot 2026-11-30 at 20.16.39.png
+│   │           │   │   │   │   ├── transcription--3-4.json
+│   │           │   │   │   │   ├── transcription--3-4.mid
+│   │           │   │   │   │   └── transcription--3-4.pdf
+│   │           │   │   │   ├── 3-4.zip
+│   │           │   │   │   ├── 4-4
+│   │           │   │   │   │   ├── Screenshot 2026-11-30 at 20.06.28.png
+│   │           │   │   │   │   ├── Screenshot 2026-11-30 at 20.06.31.png
+│   │           │   │   │   │   ├── Screenshot 2026-11-30 at 20.11.21.png
+│   │           │   │   │   │   ├── Screenshot 2026-11-30 at 20.11.49.png
+│   │           │   │   │   │   ├── transcription--4-4.json
+│   │           │   │   │   │   ├── transcription--4-4.mid
+│   │           │   │   │   │   └── transcription--4-4.pdf
+│   │           │   │   │   ├── 6-8
+│   │           │   │   │   │   ├── transcription__6-8.json
+│   │           │   │   │   │   ├── transcription__6-8.mid
+│   │           │   │   │   │   └── transcription__6-8.pdf
+│   │           │   │   │   ├── 6-8.zip
+│   │           │   │   │   ├── Screenshot 2026-11-30 at 20.20.04.png
+│   │           │   │   │   └── pyodide-worker.js
+│   │           │   │   ├── thu29october2026__orchestration_outputs__AFTER__TESTING_LEAD_IN_TIME__CLAUDE_FOR_MISSING_BEGINNER1_FIRST_DRUM_NOTE__FEAT_IMPROVE-SCORE-GENERATION__all-files__9
+│   │           │   │   │   ├── test_transcription.json
+│   │           │   │   │   ├── test_transcription.mid
+│   │           │   │   │   └── test_transcription.pdf
+│   │           │   │   └── thu29october2026__orchestration_outputs__AFTER__TESTING_LEAD_IN_TIME__CLAUDE_FOR_MISSING_BEGINNER1_FIRST_DRUM_NOTE__FEAT_IMPROVE-SCORE-GENERATION__all-files__9.zip
+│   │           │   ├── DrumScript-main.zip
+│   │           │   └── DrumScript-web.zip
+│   │           ├── __notes.md
+│   │           ├── change_1
+│   │           │   ├── DrumScript Web 2.pdf
+│   │           │   ├── DrumScript Web.pdf
+│   │           │   ├── pyodide-worker.js
+│   │           │   ├── transcription.json
+│   │           │   ├── transcription.mid
+│   │           │   └── transcription.pdf
+│   │           ├── full_log_claude_thinking__demucs__sun06dec2026__v1.md
+│   │           └── full_log_claude_thinking__demucs__sun06dec2026__v2.md
+│   ├── colour_palette__gpt.md
+│   ├── colour_palette__gpt.pdf
+│   ├── development_notes.md
+│   ├── drumscript-docs-styles.md
+│   ├── drumscript-web-styles.md
+│   ├── goatCounter.md
+│   └── goatCounter.pdf
+├── .git
+│   ├── .DS_Store
+│   ├── COMMIT_EDITMSG
+│   ├── FETCH_HEAD
+│   ├── HEAD
+│   ├── ORIG_HEAD
+│   ├── config
+│   ├── description
+│   ├── gk
+│   │   └── config
+│   ├── hooks
+│   │   ├── applypatch-msg.sample
+│   │   ├── commit-msg.sample
+│   │   ├── fsmonitor-watchman.sample
+│   │   ├── post-update.sample
+│   │   ├── pre-applypatch.sample
+│   │   ├── pre-commit.sample
+│   │   ├── pre-merge-commit.sample
+│   │   ├── pre-push.sample
+│   │   ├── pre-rebase.sample
+│   │   ├── pre-receive.sample
+│   │   ├── prepare-commit-msg.sample
+│   │   ├── push-to-checkout.sample
+│   │   ├── sendemail-validate.sample
+│   │   └── update.sample
+│   ├── index
+│   ├── info
+│   │   └── exclude
+│   ├── logs
+│   │   ├── .DS_Store
+│   │   ├── HEAD
+│   │   └── refs
+│   │       ├── heads
+│   │       │   ├── backups
+│   │       │   │   └── main
+│   │       │   └── main
+│   │       └── remotes
+│   │           └── origin
+│   │               ├── HEAD
+│   │               ├── backups
+│   │               │   └── main
+│   │               └── main
+│   ├── objects
+│   │   ├── .DS_Store
+│   │   ├── 05
+│   │   │   └── dd2244c6e281c973207b509077d062767e8216
+│   │   ├── 07
+│   │   │   └── c7e8f0bc18d11c1756b3fa4b3b11f06a79eeec
+│   │   ├── 0d
+│   │   │   └── aff7a776f48454f111ce9773b0ceea1e7befbd
+│   │   ├── 0e
+│   │   │   └── 87b899faedb608e58d4dbcfe0f9d74986c221f
+│   │   ├── 14
+│   │   │   └── dc09684584556f8e7feac77d85e82822c42f96
+│   │   ├── 16
+│   │   │   └── 88ad700e358e4d2d3bb0a3f09048b731118c45
+│   │   ├── 22
+│   │   │   └── 81ed50556cc448b72fed5e4a117effe54e71a8
+│   │   ├── 23
+│   │   │   └── 8d83cfc1c2a340cca909cb4b8cf515eadaaece
+│   │   ├── 26
+│   │   │   └── 9b66f1eba49b8784e86a018479104159ec36c4
+│   │   ├── 27
+│   │   │   └── cb09c0de6afda91f9b6586d27ab4d59a5280ae
+│   │   ├── 2a
+│   │   │   └── 75568979b1ac459da6ea0a442b3c4b77f2a796
+│   │   ├── 2c
+│   │   │   └── 6db1ed438b0085e76d3ac2c4428446d6793abd
+│   │   ├── 30
+│   │   │   ├── 1d2b5830460f9be9a0e132200aef5b02b8a5d9
+│   │   │   ├── 4bbd64c476d8f256714f2b130ee368b3d312d2
+│   │   │   └── 91f5d4356f41a90ed4cfb5e8aa6afcff2649a0
+│   │   ├── 31
+│   │   │   └── e681092237b25a23e404d976b58cced3689569
+│   │   ├── 32
+│   │   │   └── 785e99fe023b6afc5def2baf57ca2b3f09986c
+│   │   ├── 38
+│   │   │   └── c577acb688d243b2408ba0ef48397c1f95b990
+│   │   ├── 39
+│   │   │   ├── 19d58a72e921944b3f0d41ab31699738178c67
+│   │   │   └── 2e7cf109c91cc93975539a7e032c6773f73d9d
+│   │   ├── 40
+│   │   │   └── 0a3eac1067150c7cc4e4cb7889efa1a9684b27
+│   │   ├── 46
+│   │   │   └── e438cd06c53be1abadd56f3973ee98db56c082
+│   │   ├── 4d
+│   │   │   └── 3dc78abaed4cbd360b7c943c3af02dc413b6ee
+│   │   ├── 4e
+│   │   │   └── c4af5c9a736bbfeea89ad0e4394c71370bf6ad
+│   │   ├── 51
+│   │   │   ├── 1d76c1079d80d6f9b9fd6de1c13a4ff06f5db5
+│   │   │   └── 39d8642e29ce66ca66859239b0ff98ecda911f
+│   │   ├── 52
+│   │   │   ├── 0b8d339d8a4005891611a28c736ad0cd94fb96
+│   │   │   └── b5fa928b697d2eea47b9cd01a70c568578ba8f
+│   │   ├── 54
+│   │   │   └── f0dc4bf5b31b3442f12eeddeddb42577a54e55
+│   │   ├── 55
+│   │   │   └── 3eb077dacff05b1a4cf68580960871ed7f2abc
+│   │   ├── 5a
+│   │   │   └── 6f4eba7ce08addf7a60f4bf650f171cce0db80
+│   │   ├── 5b
+│   │   │   ├── 2d111a4d586d1c18bac8557f613214138c6db5
+│   │   │   └── ae9c040b161cc18c1717c94c285a7aa8b00982
+│   │   ├── 5f
+│   │   │   └── 9b4ed95ecf05ba872de0cac10ecc1393c44684
+│   │   ├── 61
+│   │   │   └── c5f2270f4e3e4cbf4740fe8e3992e66c3e63c5
+│   │   ├── 62
+│   │   │   └── 184bd5938f4d23a19b5bfcec68be50f49bac84
+│   │   ├── 64
+│   │   │   └── c57582c361fb0f0e43f2d68750daf5a47f0fb3
+│   │   ├── 65
+│   │   │   └── eebe4bc5a99cf96d2326561f2665953b5563de
+│   │   ├── 66
+│   │   │   └── 079dd3f27f2f13f56e77b56630eb2c0aedb7e3
+│   │   ├── 67
+│   │   │   └── dfd5fa9f87ce2e697d62f57057a426653f7829
+│   │   ├── 6d
+│   │   │   └── 1581d8123793e7bee9513442b036cce882b0ea
+│   │   ├── 6e
+│   │   │   └── 892d5bab799d2af236de9cdde90fb84ed05dbe
+│   │   ├── 6f
+│   │   │   └── 91b1edd42fc4f40a1e260c4daf4241cffa9341
+│   │   ├── 70
+│   │   │   ├── 313e66b0cf715d98bdbcede987417294616f1d
+│   │   │   ├── b35fe3f424751a8afd99822c2c437dd0df63d7
+│   │   │   ├── f96228caab1980d13ebd997a822153dbc978f7
+│   │   │   └── ff83e5e0ccb8720d51ced2cd8e9ba016375e07
+│   │   ├── 74
+│   │   │   └── 4f760560e8160d5170882b48874c9142d9887a
+│   │   ├── 77
+│   │   │   └── 3e45f043e3b48c1e0a5f43fd2ffcdca6e2d29d
+│   │   ├── 7e
+│   │   │   └── 9bf20d1d6ae7e0107f87cffaf901ff047eb0dd
+│   │   ├── 7f
+│   │   │   ├── 013e28304213b3fe52a3520e416d19665a7599
+│   │   │   └── cea2d57e41b5b66f0743f9772ad3ad898cbd31
+│   │   ├── 80
+│   │   │   ├── 0d67e511faf700bc1715877f46e848c3edaf3a
+│   │   │   └── 9950da7958a629f305291e40b9ee9ca13f2961
+│   │   ├── 8a
+│   │   │   ├── 65dc715b70bf3df221477c5de3cc1322cf6500
+│   │   │   └── 8e87d2765a075d2b7b7a2cf2b26d71b1f558e5
+│   │   ├── 8d
+│   │   │   └── 2acfcc3659fd2a563b40f08665e1a31083663b
+│   │   ├── 91
+│   │   │   └── 1fd7141e839716645d8f99536bd44c249d918e
+│   │   ├── 93
+│   │   │   └── 836be414f0fc0435c6f5686b70fd210cafe68c
+│   │   ├── 9c
+│   │   │   └── e222768d12f3214d1a8729215fa7a12cdbe09a
+│   │   ├── 9d
+│   │   │   └── 6db0cef3890e1df38f390cffb135ce1baef294
+│   │   ├── 9f
+│   │   │   └── 5bcbb23dc898490e4e70a09a7f3d8ab3fa38b3
+│   │   ├── a0
+│   │   │   └── 58a6fdd7470a7500f23769b013cac4606c2fe4
+│   │   ├── a3
+│   │   │   └── f888006576c5a2d9e620624e0180a0fbb53565
+│   │   ├── a4
+│   │   │   └── c4e5ae31143693768f3492b26eb018f23a21a5
+│   │   ├── a8
+│   │   │   └── 541c3f906fdfbc195b9d7487b76d4fbcee0f1f
+│   │   ├── aa
+│   │   │   └── 88437bc2f9bad45187c34c717bfff0e579d732
+│   │   ├── ad
+│   │   │   └── c777bc946ea12f46187080b04e75bd45e640dc
+│   │   ├── ae
+│   │   │   └── d223ec34b7a4e72ebf9ac8ed69aefdde491561
+│   │   ├── b0
+│   │   │   └── d59e659df22cbba3d46fcfe66814f52ea517b4
+│   │   ├── b1
+│   │   │   ├── 0c20263e6668acc0b807bc4329ee9442e860b6
+│   │   │   └── a419854062bbe1b37a0e61403226b16f583e45
+│   │   ├── b2
+│   │   │   └── ee1496670d9b04566b3758c85c7db0ed73d5c9
+│   │   ├── b9
+│   │   │   └── 5090820067ec49d52c31726b0c3a0ea8150210
+│   │   ├── bb
+│   │   │   └── 92b3fe4efa2ef7089c18b8c5528c78f4745c8e
+│   │   ├── bd
+│   │   │   └── 129a1a8dab2dc4ad78e388d944fe8d0e8ee77e
+│   │   ├── c0
+│   │   │   └── 78512450a2efe5b2df72683f3e39123e0d7d2a
+│   │   ├── c3
+│   │   │   └── 7f3c2d8b503037807b98563cd47ff503ce5361
+│   │   ├── c4
+│   │   │   └── 7d8d5d78805406c34154ce84fe1eec10c5845b
+│   │   ├── c7
+│   │   │   └── b1de46dbf2df0c7817714be5878e1b7470d1b1
+│   │   ├── c8
+│   │   │   └── b5f4a1232009d795b1ce302fe5019386dd8ade
+│   │   ├── ce
+│   │   │   └── 659b88cb22bd5a5eba3b0a559c9bdbb01100ca
+│   │   ├── cf
+│   │   │   └── 0910a82259d7f1d27cb59cc5fa022e59547a1e
+│   │   ├── d5
+│   │   │   └── a221c7650135c2fe6f0fdc67b1e782d4a9332e
+│   │   ├── d6
+│   │   │   └── 8869c7535c6a0769972646398300a93e56f23d
+│   │   ├── d9
+│   │   │   └── e662c0bed979ffad8884830ffd4ab1f5b46910
+│   │   ├── db
+│   │   │   └── 0267340923b231053a7d2722daed16a8969938
+│   │   ├── df
+│   │   │   └── 32bdc0bdfbae43bd10de84ab4d7f28823c2317
+│   │   ├── e2
+│   │   │   └── 8e9bd22282cd821a84c8315189d1aa62b541b1
+│   │   ├── e5
+│   │   │   └── 6e40efccfbe3ed1b44bd2ec42ca9065b30c1ec
+│   │   ├── eb
+│   │   │   ├── 5a4d414a823bb5edd6ee4025a66c3f51d26d23
+│   │   │   └── 95654ac0868454ab50bbb4774b28cf47d6583f
+│   │   ├── ed
+│   │   │   ├── 79d421cb25e06246fde1267fe2bb145fcf6013
+│   │   │   └── f6a5f5fcffe343f987c840a1b7d23055215ff1
+│   │   ├── f8
+│   │   │   ├── 1363a9f9662bb40284ab7827416ce719ccddab
+│   │   │   └── 29bf2bdc0d0271767fe68256925e90ec521d04
+│   │   ├── fd
+│   │   │   └── 2fecae04a17347b54cf292837651bc7e0de26c
+│   │   ├── info
+│   │   │   └── commit-graphs
+│   │   │       ├── commit-graph-chain
+│   │   │       └── graph-ffdc28533f9436e804c5bac9f696a4d9d92171b3.graph
+│   │   └── pack
+│   │       ├── pack-b89630a0e9bb68305cc46b5b881bd0ac8d887a3b.idx
+│   │       ├── pack-b89630a0e9bb68305cc46b5b881bd0ac8d887a3b.pack
+│   │       └── pack-b89630a0e9bb68305cc46b5b881bd0ac8d887a3b.rev
+│   ├── packed-refs
+│   └── refs
+│       ├── .DS_Store
+│       ├── heads
+│       │   ├── backups
+│       │   │   └── main
+│       │   └── main
+│       ├── remotes
+│       │   └── origin
+│       │       ├── HEAD
+│       │       ├── backups
+│       │       │   └── main
+│       │       └── main
+│       └── tags
+├── .github
+│   ├── .DS_Store
+│   └── workflows
+│       └── deploy.yml
+├── .gitignore
+├── LICENSE
+├── README.md
+├── about.html
+├── assets
+│   ├── .DS_Store
+│   ├── drumscript_pattern_sentryio__style__12.png
+│   ├── drumscript_pattern_sentryio__style__12.webp
+│   ├── drumscript_pattern_sentryio__style__12_light_.png
+│   ├── drumscript_pattern_sentryio__style__12_light_.webp
+│   ├── favicon.svg
+│   ├── logo_dark.png
+│   ├── logo_dark.svg
+│   ├── logo_light.png
+│   ├── logo_light.svg
+│   ├── pattern_dark.svg
+│   ├── pattern_light.svg
+│   ├── pattern_tile_dark.png
+│   └── pattern_tile_light.png
+├── faq.html
+├── index.html
+├── js
+│   ├── .DS_Store
+│   ├── audio-io.js
+│   ├── feature-detect.js
+│   ├── main.js
+│   ├── pyodide-worker.js
+│   ├── separate-worker.js
+│   ├── separate.js
+│   └── version.js
+├── separate.html
+├── styles.css
+└── tree.txt
+
+193 directories, 697 files
