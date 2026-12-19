@@ -1,10 +1,19 @@
 ./DrumScript-web
 ├── .github
+│   ├── CODEOWNERS
+│   ├── ISSUE_TEMPLATE
+│   │   ├── bug_report.yml
+│   │   ├── config.yml
+│   │   └── feature_request.yml
+│   ├── PULL_REQUEST_TEMPLATE.md
 │   └── workflows
-│       └── deploy.yml
+│       ├── deploy.yml
+│       └── tests.yml
 ├── .gitignore
 ├── about.html
 ├── assets
+├── CODE_OF_CONDUCT.md
+├── CONTRIBUTING.md
 ├── faq.html
 ├── index.html
 ├── js
@@ -16,9 +25,21 @@
 │   ├── separate.js
 │   └── version.js
 ├── LICENSE
+├── package-lock.json
+├── package.json
 ├── README.md
+├── SECURITY.md
 ├── separate.html
 ├── styles.css
+├── tests
+│   ├── audio-io.test.js
+│   ├── feature-detect.test.js
+│   ├── helpers.js
+│   ├── main.test.js
+│   ├── pyodide-worker.test.js
+│   ├── separate-worker.test.js
+│   ├── separate.test.js
+│   └── version.test.js
 └── tree.txt
 
-5 directories, 17 files
+7 directories, 36 files
