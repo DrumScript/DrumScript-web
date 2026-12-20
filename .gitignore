@@ -8,11 +8,16 @@ Thumbs.db
 *.swp
 *.swo
 *~
+# Logs and local aux 
 
-# Node (not used yet, but just in case)
+logs/
+**logs
+
+# Node
 node_modules/
 
-# Python artefacts (Pyodide may cache locally)
+
+# Python artefacts
 __pycache__/
 *.pyc
 
