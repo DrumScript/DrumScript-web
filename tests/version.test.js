@@ -1,0 +1,49 @@
+"use strict";
+
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const { loadPage, waitFor } = require("./helpers");
+
+function pageWithFetch(fetchImpl) {
+  const page = loadPage("about.html", {
+    beforeScripts(window) {
+      window.fetch = fetchImpl;
+      window.console = { ...console, warn() {} };
+    },
+  });
+  return page;
+}
+
+test("version.js shows the latest DrumScript version from PyPI", async () => {
+  const requested = [];
+  const page = pageWithFetch(async (url) => {
+    requested.push(url);
+    return { ok: true, json: async () => ({ info: { version: "0.4.0" } }) };
+  });
+  page.runScript("js/version.js");
+  const el = page.document.getElementById("ds-version");
+  await waitFor(() => el.textContent === "v0.4.0");
+  assert.equal(el.dataset.source, "pypi");
+  assert.deepEqual(requested, ["https://pypi.org/pypi/drumscript/json"]);
+});
+
+test("version.js does not replace a version already reported by the worker", async () => {
+  let release;
+  const page = pageWithFetch(() => new Promise((resolve) => {
+    release = () => resolve({ ok: true, json: async () => ({ info: { version: "9.9.9" } }) });
+  }));
+  page.runScript("js/version.js");
+  const el = page.document.getElementById("ds-version");
+  el.textContent = "v0.4.0";
+  el.dataset.source = "installed";
+  release();
+  await new Promise((resolve) => setTimeout(resolve, 20));
+  assert.equal(el.textContent, "v0.4.0");
+});
+
+test("version.js leaves the footer empty when PyPI cannot be reached", async () => {
+  const page = pageWithFetch(async () => ({ ok: false, status: 503 }));
+  page.runScript("js/version.js");
+  await new Promise((resolve) => setTimeout(resolve, 20));
+  assert.equal(page.document.getElementById("ds-version").textContent, "");
+});
