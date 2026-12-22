@@ -38,7 +38,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Upload the entire repo root (it IS the site)
+          # Upload the entire repo root
           path: "."
 
       - name: Deploy to GitHub Pages
