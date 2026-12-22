@@ -1,0 +1,970 @@
+/* ============================================================
+   DrumScript-web -- styles.css
+   Dark theme, purple accent (#BCA6FF dark, #654FB9 light), tiled background pattern.
+   ============================================================ */
+
+/* --- Reset ------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* --- Custom properties ------------------------------------- */
+/*dark-mode--default*/
+:root {
+  /*--bg: #000;*/
+  /*--bg: #111113;*/
+  /*--bg: #111113;*/
+  --bg: #111113;
+  /* --surface: rgba(20, 20, 20, 0.85); */
+  /* --surface-border: rgba(255, 255, 255, 0.06); */
+  /* Solid surfaces so the pattern never shows through text */
+  /* --surface: #141414; */
+  /* --surface-border: rgba(255, 255, 255, 0.1); */
+  /* --surface: #1e1e1e; */
+  /* --surface-border: rgba(255, 255, 255, 0.16); */
+  --surface: #1E1F23;              /* cards */
+  --surface-border: #34313D;       /* borders */
+  --surface-shadow: none;
+  /*--text: #f0f0f0;*/
+  --text: #F5F5F5;
+  /* --text-muted: #999; */
+  /*--text-muted: #b3b3b3;*/
+  --text-muted: #B5B2BF;
+  /*--accent: #ff5722;*/
+  --accent:   #BCA6FF;              /* primary accent */
+  --accent-hover: #ff7849;
+  /* Primary button (same in both themes) */
+  /*--btn-bg: #654FB9;*/
+  --btn-bg: #8269e3;
+  --btn-bg-hover: #7A63CC;
+  --btn-text: #FFFFFF;
+  --success: #81C784;              /* success text */
+  --radius: 12px;
+  --blur: 12px;
+  --font: system-ui, -apple-system, "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+  /* Background pattern per theme (see body::before) */
+  /* --pattern: url("assets/drumscript_pattern_sentryio__style__12.webp"); */
+  /* --pattern-opacity: 0.5; */
+  /* One seamless repeat of the pattern (no seam lines when tiled) */
+  /* --pattern: url("assets/pattern_tile_dark.png"); */
+  /* --pattern-opacity: 0.4; */
+  /* --pattern-size: 131px; */
+  /* Vector pattern (sharp at any size). The icon colour is set inside
+     the SVG file, so opacity stays at 1. */
+  --pattern: url("assets/pattern_dark.svg");
+  --pattern-opacity: 1;
+  /*--pattern-opacity: 0.5;*/
+  /* Size of one repeat on screen: 10x the original scale */
+  /*--pattern-size: 1310px;*/
+  /*--pattern-size: 655px;*/
+  /*--pattern-size: 328px;*/
+  /*--pattern-size: 3000px;*/
+  /*--pattern-size: 2000px;*/
+  /*--pattern-size: 1000px;*/
+  --pattern-size: 800px;
+}
+
+/* --- Light theme ------------------------------------------- */
+:root[data-theme="light"] {
+  /* --bg: #f5f5f5; */
+  --bg: #FFFFFF;
+  /* --surface: rgba(255, 255, 255, 0.9); */
+  /* --surface-border: rgba(0, 0, 0, 0.08); */
+  /* --surface: #fff; */
+  /* --surface-border: rgba(0, 0, 0, 0.1); */
+  /* --surface-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); */
+  /* --surface: #fafafa; */
+  /* --surface-border: rgba(0, 0, 0, 0.18); */
+  --surface: #F9F8FF;
+  --surface-border: #E4E0EE;
+  --surface-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  /* --text: #1a1a1a; */
+  --text: #19191D;
+  /* --text-muted: #666; */
+  /* --text-muted: #4d4d4d; */
+  --text-muted: #62606C;
+  /*--accent: #654FB9;*/
+  --accent: #654FB9;
+  --success: #287D32;
+  /* --pattern: url("assets/drumscript_pattern_sentryio__style__12_light_.png"); */
+  /* --pattern-opacity: 0.35; */
+  /* --pattern: url("assets/pattern_tile_light.png"); */
+  /* --pattern-opacity: 0.25; */
+  --pattern: url("assets/pattern_light.svg");
+  /* 1 so the illustrations show the exact colour set in the SVG */
+  /*--pattern-opacity: 1;*/
+  --pattern-opacity: 0.7;
+  
+
+}
+
+/* --- Theme toggle button ----------------------------------- */
+.theme-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 100;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--surface-border);
+  border-radius: 50%;
+  background: var(--surface);
+  backdrop-filter: blur(var(--blur));
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  line-height: 1;
+  transition: background 0.2s;
+}
+
+.theme-toggle:hover {
+  /* background: var(--accent); */
+  /* color: #fff; */
+  background: var(--btn-bg);
+  color: var(--btn-text);
+}
+
+/* --- Body / background ------------------------------------- */
+body {
+  font-family: var(--font);
+  background-color: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Tiled background pattern (fixed on desktop) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  /* Previous version: one dark pattern at 7% for both themes. The
+     pattern is dark grey on black, so at 7% it was almost invisible.
+  background: url("assets/drumscript_pattern_sentryio__style__12.webp")
+    repeat center / 400px;
+  opacity: 0.07;
+  */
+  /* background: var(--pattern) repeat center / 400px; */
+  /*background: var(--pattern) repeat center / var(--pattern-size);*/ /*ie background is a function of --pattern-size*/
+  /*background: var(--pattern) no repeat / var(--pattern-size);*/
+  /*background: var(--pattern) repeat-x / var(--pattern-size);*/
+  background: var(--pattern) repeat center/ var(--pattern-size);
+  opacity: var(--pattern-opacity);
+  /* Fade the pattern out behind the centre column so text stays
+     readable; the pattern only shows at the sides. */
+  -webkit-mask-image: var(--pattern-mask);
+  mask-image: var(--pattern-mask);
+}
+
+:root {
+  --pattern-mask: linear-gradient(
+    to right,
+    #000 0,
+    #000 calc(50% - 560px),
+    transparent calc(50% - 380px),
+    transparent calc(50% + 380px),
+    #000 calc(50% + 560px),
+    #000 100%
+  );
+}
+
+/* --- Hero section ------------------------------------------ */
+.hero {
+  text-align: center;
+  padding: 3rem 1rem 2rem;
+  max-width: 640px;
+}
+
+.hero-logo {
+  /*width: 220px;*/
+  /*width: 400px;*/
+  /*width: 300px;*/
+  width: 150px;
+  height: auto;
+  margin-bottom: 1rem;
+}
+
+/* Logo swap is handled by JS theme toggle */
+
+.hero h1 {
+  font-size: 1.6rem;
+  font-weight: 300;
+  margin-bottom: 0.5rem;
+}
+
+.hero p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* --- Status banner ----------------------------------------- */
+#status-banner {
+  width: 100%;
+  max-width: 640px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  backdrop-filter: blur(var(--blur));
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  box-shadow: var(--surface-shadow);
+}
+
+#status-banner.ready {
+  /* color: #4caf50; */
+  color: var(--success);
+}
+
+#status-banner.error {
+  color: #f44336;
+}
+
+/* --- Upload card ------------------------------------------- */
+.upload-card {
+  width: 100%;
+  max-width: 640px;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 2px dashed var(--surface-border);
+  backdrop-filter: blur(var(--blur));
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s;
+  box-shadow: var(--surface-shadow);
+}
+
+.upload-card:hover,
+.upload-card.dragover {
+  border-color: var(--accent);
+}
+
+.upload-card p {
+  color: var(--text-muted);
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+}
+
+#file-name {
+  margin-top: 0.75rem;
+  font-weight: 600;
+  color: var(--accent);
+  font-size: 0.95rem;
+}
+
+/* --- Tool cards -------------------------------------------- */
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  max-width: 660px;
+  padding: 0 1rem;
+  margin-bottom: 2rem;
+}
+
+.tool-card {
+  flex: 1 1 280px;
+  max-width: 320px;
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+  /*border: 1px solid var(--surface-border);*/
+  border: 1px solid var(--accent);
+  backdrop-filter: blur(var(--blur));
+  box-shadow: var(--surface-shadow);
+}
+
+.tool-card h3 {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.tool-card p {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+  line-height: 1.4;
+}
+
+/* --- Buttons ----------------------------------------------- */
+.btn {
+  display: inline-block;
+  padding: 0.6rem 1.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  /*color: #fff;*/
+  /* color: #FFFFFF; */
+  color: var(--btn-text);
+  /*background: var(--accent);*/
+  /* background:   #654FB9; */
+  background: var(--btn-bg);
+
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btn:hover {
+  /* background: var(--accent-hover); */
+  background: var(--btn-bg-hover);
+}
+
+.btn:disabled {
+  /* background: #999; */
+  background: #808080;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+:root:not([data-theme="light"]) .btn:disabled {
+  /* background: #444; */
+  background: #5a5a5a;
+}
+
+/* --- Time signature radio group ---------------------------- */
+.time-sig-group {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  font-size: 0.85rem;
+}
+
+.time-sig-group label {
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+.time-sig-group input[type="radio"] {
+  accent-color: var(--accent);
+}
+
+/* --- Output panel ------------------------------------------ */
+.output-panel {
+  width: 100%;
+  max-width: 640px;
+  padding: 1.5rem;
+  margin-bottom: 3rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  backdrop-filter: blur(var(--blur));
+  display: none;        /* shown by JS when results arrive */
+}
+
+.output-panel.visible {
+  display: block;
+}
+
+.output-panel h2 {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+#output-content {
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+#output-content .result-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--surface-border);
+}
+
+/* Download links inside output */
+#output-content a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+#output-content a:hover {
+  text-decoration: underline;
+}
+
+/* --- Progress bar ------------------------------------------ */
+.progress-wrap {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 3px;
+  margin-top: 1rem;
+  overflow: hidden;
+  display: none;
+}
+
+.progress-wrap.visible {
+  display: block;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+/* --- Footer ------------------------------------------------ */
+footer {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+footer a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* --- Mobile fixes ------------------------------------------ */
+@media (max-width: 600px) {
+  body::before {
+    /* Disable fixed bg on mobile (perf) */
+    position: absolute;
+  }
+
+  .hero {
+    padding: 2rem 1rem 1.5rem;
+  }
+
+  .hero-logo {
+    width: 160px;
+  }
+
+  .tools {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .tool-card {
+    max-width: 100%;
+  }
+}
+
+/* --- Notice / credits boxes (separate.html) ---------------- */
+.notice {
+  width: 100%;
+  max-width: 640px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  backdrop-filter: blur(var(--blur));
+  box-shadow: var(--surface-shadow);
+}
+
+.notice h3 {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.notice p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 0.5rem;
+}
+
+.notice p:last-child {
+  margin-bottom: 0;
+}
+
+.credits {
+  margin-bottom: 2rem;
+}
+
+.credits ul {
+  padding-left: 1.1rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.notice a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.notice a:hover {
+  text-decoration: underline;
+}
+
+/* Link styled as a button (index.html "Open" link) */
+a.btn {
+  text-decoration: none;
+}
+
+/* --- GitHub link button (top right, next to theme toggle) -- */
+.gh-link {
+  position: fixed;
+  top: 1rem;
+  right: calc(1rem + 48px);
+  z-index: 100;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--surface-border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.gh-link:hover {
+  /* background: var(--accent); */
+  /* color: #fff; */
+  background: var(--btn-bg);
+  color: var(--btn-text);
+}
+
+.gh-link svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+/* --- Footer actions and version ---------------------------- */
+.footer-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+footer a.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--surface-border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.8rem;
+  transition: background 0.2s, color 0.2s;
+}
+
+footer a.btn-outline:hover {
+  /* background: var(--accent); */
+  /* color: #fff; */
+  background: var(--btn-bg);
+  color: var(--btn-text);
+}
+
+footer a.btn-outline svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+.version {
+  margin-top: 0.35rem;
+}
+
+/* --- Layout: side margins and fit on one screen ------------ */
+/* Width of the centre column (banner, upload box, cards) */
+:root {
+  --content-width: 720px;
+}
+
+/* Gap between the boxes and the window edge on narrow windows */
+body {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.hero,
+#status-banner,
+.upload-card,
+.notice,
+.output-panel {
+  max-width: var(--content-width);
+}
+
+/* Spacing below shrinks on shorter windows:
+   clamp(smallest, scales with window height, largest) */
+.hero {
+  padding: clamp(1rem, 3vh, 3rem) 0 clamp(0.75rem, 3vh, 2rem);
+}
+
+.hero-logo {
+  width: clamp(64px, 12vh, 150px);
+  margin-bottom: clamp(0.25rem, 1.5vh, 1rem);
+}
+
+#status-banner {
+  margin-bottom: clamp(0.5rem, 1.5vh, 1rem);
+}
+
+.upload-card {
+  padding: clamp(0.75rem, 3vh, 2rem);
+  margin-bottom: clamp(0.75rem, 2vh, 1.5rem);
+}
+
+/* The body now provides the side gap, so .tools has no side padding */
+.tools {
+  width: 100%;
+  max-width: var(--content-width);
+  padding: 0;
+  margin-bottom: clamp(0.75rem, 2vh, 2rem);
+}
+
+.tool-card {
+  padding: clamp(0.75rem, 2vh, 1.25rem);
+}
+
+.tool-card p {
+  margin-bottom: clamp(0.5rem, 1.5vh, 1rem);
+}
+
+/* Footer: "Report an issue" and the version line side by side */
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem 0.75rem;
+  padding: clamp(0.5rem, 2vh, 1.5rem) 0;
+}
+
+.footer-actions {
+  margin-bottom: 0;
+}
+
+/* Windows 700px wide or more: all three tool cards in one row */
+@media (min-width: 700px) {
+  .tools {
+    flex-wrap: nowrap;
+  }
+
+  .tool-card {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+
+/* Windows under 700px: cards stack, so size them by their content
+   (in a column, flex-basis 280px set the height, leaving a gap) */
+@media (max-width: 699px) {
+  .tool-card {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+
+/* --- Any window size ---------------------------------------- */
+body {
+  min-height: 100dvh;
+}
+
+.hero h1 {
+  font-size: clamp(1.3rem, 4vw, 1.6rem);
+}
+
+#file-name,
+#output-content,
+.notice {
+  overflow-wrap: anywhere;
+}
+
+#output-content .result-row {
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+}
+
+@media (min-width: 700px) {
+  .tool-card {
+    max-width: none;
+  }
+}
+
+@media (max-width: 699px) {
+  body {
+    position: relative;
+  }
+
+  .theme-toggle,
+  .gh-link {
+    position: absolute;
+  }
+
+  .hero {
+    padding-top: calc(40px + 1.5rem);
+  }
+}
+
+/* --- Any browser: prefixed properties for Safari ------------ */
+.theme-toggle,
+#status-banner,
+.upload-card,
+.tool-card,
+.output-panel,
+.notice {
+  -webkit-backdrop-filter: blur(var(--blur));
+}
+
+/* --- In-development note (index.html) ----------------------- */
+.dev-note {
+  width: 100%;
+  max-width: var(--content-width);
+  margin: 0 0 clamp(0.5rem, 1.5vh, 1rem);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.dev-note a,
+.hero a {
+  color: var(--accent);
+}
+
+/* --- Footer page links -------------------------------------- */
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 0.75rem;
+}
+
+/* --- About and FAQ pages ------------------------------------ */
+.notice h2 {
+  font-size: 1.05rem;
+  margin-bottom: 0.5rem;
+}
+
+.notice ul,
+.notice ol {
+  padding-left: 1.1rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.notice ul:last-child,
+.notice ol:last-child {
+  margin-bottom: 0;
+}
+
+.notice li + li {
+  margin-top: 0.25rem;
+}
+
+.notice strong {
+  color: var(--text);
+}
+
+.notice code {
+  font-size: 0.8rem;
+}
+
+.page-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.page-links a {
+  font-size: 0.85rem;
+}
+
+.faq-item {
+  border-top: 1px solid var(--surface-border);
+  padding: 0.6rem 0;
+}
+
+.faq-item:last-child {
+  padding-bottom: 0;
+}
+
+.faq-item summary {
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.faq-item summary:hover {
+  color: var(--accent);
+}
+
+.faq-item[open] summary {
+  margin-bottom: 0.5rem;
+}
+
+.faq-item table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.faq-item th,
+.faq-item td {
+  text-align: left;
+  padding: 0.3rem 0.4rem;
+  border-bottom: 1px solid var(--surface-border);
+  vertical-align: top;
+}
+
+.faq-item th {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+:target {
+  scroll-margin-top: 1rem;
+}
+
+/* --- Diagram (about.html) ----------------------------------- */
+.diagram {
+  margin: 0.75rem 0;
+}
+
+.diagram pre {
+  overflow-x: auto;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--surface-border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.diagram figcaption {
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* --- Separate page: checks before a run, cancel, stored model -- */
+.preflight {
+  margin: 0.75rem 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--bg);
+  text-align: left;
+}
+
+.preflight ul {
+  padding-left: 1.1rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.preflight li + li {
+  margin-top: 0.4rem;
+}
+
+.preflight-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+#btn-cancel {
+  margin-left: 0.5rem;
+}
+
+.model-store {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--surface-border);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.btn-outline:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--surface-border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+button.btn-outline:hover:not(:disabled) {
+  background: var(--btn-bg);
+  color: var(--btn-text);
+}
+
+.page-preflight {
+  width: 100%;
+  max-width: var(--content-width);
+  margin: 0 0 clamp(0.75rem, 2vh, 1.5rem);
+}
+
+.code-block {
+  overflow-x: auto;
+  margin: 0.5rem 0 0.75rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--surface-border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.dev-diagram pre {
+  font-size: 0.7rem;
+}
