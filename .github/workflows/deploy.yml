@@ -1,12 +1,10 @@
 # .github/workflows/deploy.yml
-# Deploy static site to GitHub Pages on every push to main.
-# No build step needed -- just copy the files and publish.
 
 name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches: [main, feat/initial-build]
 
   # Allow manual trigger from the Actions tab
   workflow_dispatch:
