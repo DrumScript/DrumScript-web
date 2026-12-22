@@ -1,0 +1,74 @@
+name: Bug report
+description: Something on the site is broken or behaving unexpectedly
+title: "[BUG] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This form is for problems with the website. If a transcription is wrong (missed hits, wrong drums, wrong tempo), please use the DrumScript "Submit results" form instead; the link is on the previous page.
+  - type: dropdown
+    id: page
+    attributes:
+      label: Page
+      options:
+        - Tempo Detection and Transcribe (index.html)
+        - Extract Drums or Bass (separate.html)
+        - About
+        - FAQ
+    validations:
+      required: true
+  - type: textarea
+    id: bug-description
+    attributes:
+      label: Describe the bug
+      description: What went wrong, and what you expected to happen instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction-steps
+    attributes:
+      label: Steps to reproduce
+      value: |
+        1. Open the page
+        2. Choose a file
+        3. Press ...
+        4. See error
+    validations:
+      required: true
+  - type: textarea
+    id: status-message
+    attributes:
+      label: Message shown on the page
+      description: Copy the text from the status bar or results panel, if there is one.
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: e.g. Chrome 143, Firefox 146, Safari 26.1
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system and device
+      placeholder: e.g. macOS 26 on a MacBook Air, Windows 11, Android phone
+    validations:
+      required: true
+  - type: input
+    id: audio
+    attributes:
+      label: Audio file details
+      description: Format (WAV or MP3) and length. Please do not attach copyrighted audio.
+      placeholder: e.g. MP3, 4 minutes 30 seconds
+  - type: textarea
+    id: console
+    attributes:
+      label: Browser console errors (optional)
+      description: Open the developer tools (F12, or Cmd+Option+I on a Mac), choose Console, and paste any red error lines.
+      render: text
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Screenshots, links or anything else that might help.
