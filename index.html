@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DrumScript-web</title>
+  <!-- Favicons: dark for light OS theme, light for dark OS theme -->
+  <!--
+  <link
+    rel="icon"
+    href="assets/logo_dark.svg"
+    type="image/svg+xml"
+    media="(prefers-color-scheme: light)"
+  >
+  <link
+    rel="icon"
+    href="assets/logo_light.svg"
+    type="image/svg+xml"
+    media="(prefers-color-scheme: dark)"
+  >
+  -->
+  <!-- Tab icon: one SVG that turns white when the browser or OS is in dark mode -->
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script data-goatcounter="https://drumscript-web.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ====== Theme toggle ====== -->
+  <button
+    class="theme-toggle"
+    id="theme-toggle"
+    aria-label="Toggle light/dark theme"
+    title="Toggle light/dark theme"
+  ></button>
+
+  <!-- ====== GitHub link (DrumScript-web repo) ====== -->
+  <a
+    class="gh-link"
+    href="https://github.com/DrumScript/DrumScript-web"
+    target="_blank"
+    rel="noopener"
+    aria-label="DrumScript-web on GitHub"
+    title="DrumScript-web on GitHub"
+  >
+    <!-- GitHub mark (Octicons, MIT licence) -->
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2
+          0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0
+          0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16
+          1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51
+          1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68
+          1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/>
+    </svg>
+  </a>
+
+  <!-- ====== Hero ====== -->
+  <section class="hero">
+    <img
+      id="hero-logo"
+      src="assets/logo_dark.svg"
+      alt="DrumScript logo"
+      class="hero-logo"
+    >
+    <!--<h1>DrumScript-web</h1>-->
+    <!--<h1>DrumScript UI</h1>-->
+    <h1>DrumScript-web</h1>
+    <!--
+    <p>
+      Browser-based drum transcription powered by
+      <a
+        href="https://pypi.org/project/drumscript/"
+        target="_blank"
+        rel="noopener"
+        style="color: var(--accent)"
+      >drumscript</a>.
+      Upload a drum stem and get tempo, sheet music (PDF),
+      and MIDI -- all processed locally in your browser.
+    </p>
+    -->
+    <p>
+      Free drum transcription in your browser, built by a drummer.
+      Upload a drum stem to get its tempo, sheet music (PDF), MIDI and JSON.
+      Powered by
+      <a
+        href="https://pypi.org/project/drumscript/"
+        target="_blank"
+        rel="noopener"
+        style="color: var(--accent)"
+      >DrumScript</a>,
+      a deterministic engine with no machine learning.
+      Your audio never leaves your device.
+    </p>
+  </section>
+
+  <!-- ====== Pyodide loading status ====== -->
+  <div id="status-banner">Loading Python runtime...</div>
+
+  <!-- ====== File upload ====== -->
+  <div class="upload-card" id="upload-card">
+    <strong>Drop a WAV or MP3 file here</strong>
+    <p>or click to browse</p>
+    <div id="file-name"></div>
+    <input
+      type="file"
+      id="file-input"
+      accept=".wav,.mp3,audio/wav,audio/mpeg"
+      hidden
+    >
+  </div>
+
+  <!-- ====== Tool cards ====== -->
+  <div class="tools">
+
+    <!-- Tempo Detection -->
+    <div class="tool-card">
+      <h3>Tempo Detection</h3>
+      <p>Estimate the BPM of your drum audio.</p>
+      <button
+        class="btn"
+        id="btn-tempo"
+        disabled
+      >Detect Tempo</button>
+    </div>
+
+    <!-- Transcribe -->
+    <div class="tool-card">
+      <h3>Transcribe</h3>
+      <p>
+        Generate PDF sheet music, JSON data,
+        and MIDI from an isolated drum stem.
+      </p>
+
+      <!-- Time signature selector -->
+      <div class="time-sig-group">
+        <label>
+          <input
+            type="radio"
+            name="time-sig"
+            value="4/4"
+            checked
+          > 4/4
+        </label>
+        <label>
+          <input
+            type="radio"
+            name="time-sig"
+            value="3/4"
+          > 3/4
+        </label>
+        <!-- 6/8 hidden until DrumScript's PDF beaming for compound time is fixed -->
+        <!--
+        <label>
+          <input
+            type="radio"
+            name="time-sig"
+            value="6/8"
+          > 6/8
+        </label>
+        -->
+
+      </div>
+
+      <button
+        class="btn"
+        id="btn-transcribe"
+        disabled
+      >Transcribe</button>
+    </div>
+
+    <!-- Separate Drums (opens separate.html) -->
+    <div class="tool-card">
+      <!--
+      <h3>Separate Drums</h3>
+      <p>
+        Have a full track rather than a drum stem? Extract the drums and get
+        a backing track with the drums removed.
+      </p>
+      -->
+      <h3>Extract Drums or Bass</h3>
+      <p>
+        Have a full track rather than a drum stem? Extract the drums or the
+        bass, and get a backing track with that part removed.
+      </p>
+      <a class="btn" href="separate.html">Open</a>
+    </div>
+
+  </div>
+
+  <div class="preflight page-preflight" id="preflight" hidden>
+    <ul id="preflight-list"></ul>
+    <div class="preflight-actions">
+      <button class="btn" id="btn-preflight-continue" type="button">Continue</button>
+      <button class="btn-outline" id="btn-preflight-back" type="button">Go back</button>
+    </div>
+  </div>
+
+  <p class="dev-note">
+    <strong>In development:</strong> results will contain mistakes.
+    <a
+      href="https://github.com/DrumScript/DrumScript/issues/new?template=submit_results.yml"
+      target="_blank"
+      rel="noopener"
+    >Share your results</a>
+    to help improve it, or read
+    <a href="about.html">why it was built</a>.
+  </p>
+
+  <!-- ====== Progress ====== -->
+  <div class="progress-wrap" id="progress-wrap">
+    <div class="progress-bar" id="progress-bar"></div>
+  </div>
+
+  <!-- ====== Output panel ====== -->
+  <section class="output-panel" id="output-panel">
+    <h2>Results</h2>
+    <div id="output-content"></div>
+  </section>
+
+  <!-- ====== Footer ====== -->
+  <!-- Previous footer:
+  <footer>
+    <a
+      href="https://github.com/DrumScript/DrumScript"
+      target="_blank"
+      rel="noopener"
+    >DrumScript</a>
+    &middot; Apache-2.0
+  </footer>
+  -->
+  <footer>
+    <div class="footer-actions">
+      <a
+        class="btn-outline"
+        href="https://github.com/DrumScript/DrumScript-web/issues/new"
+        target="_blank"
+        rel="noopener"
+      >
+        <!-- Issue icon (Octicons, MIT licence) -->
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/>
+          <path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Z"/>
+        </svg>
+        Report an issue
+      </a>
+    </div>
+    <nav class="footer-nav" aria-label="Site pages">
+      <a href="about.html">About</a>
+      <a href="faq.html">FAQ</a>
+      <a href="developer.html">Developers</a>
+      <a href="about.html#contact">Contact</a>
+    </nav>
+    <a
+      href="https://github.com/DrumScript/DrumScript"
+      target="_blank"
+      rel="noopener"
+    >DrumScript</a>
+    <span id="ds-version"></span>
+    &middot; Apache-2.0
+  </footer>
+
+  <!-- ====== Scripts ====== -->
+
+  <!-- Theme toggle (runs before other scripts) -->
+  <script>
+    "use strict";
+    (function () {
+      var root = document.documentElement;
+      var toggle = document.getElementById("theme-toggle");
+      var logo = document.getElementById("hero-logo");
+
+      // Logo paths per theme
+      var logos = {
+        dark: "assets/logo_dark.svg",
+        light: "assets/logo_light.png",
+      };
+
+      // Icons for the toggle button
+      var icons = { dark: "☀", light: "☾" };
+
+      function applyTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        toggle.textContent = icons[theme];
+        logo.src = logos[theme];
+        try {
+          localStorage.setItem("ds-theme", theme);
+        } catch (_) {
+          // storage unavailable
+        }
+      }
+
+      // On load: check saved preference, else use OS preference
+      var saved = null;
+      try {
+        saved = localStorage.getItem("ds-theme");
+      } catch (_) {
+        // storage unavailable
+      }
+
+      if (saved === "light" || saved === "dark") {
+        applyTheme(saved);
+      } else {
+        // Default to dark (matches the existing design)
+        applyTheme("dark");
+      }
+
+      toggle.addEventListener("click", function () {
+        var current = root.getAttribute("data-theme");
+        applyTheme(current === "light" ? "dark" : "light");
+      });
+    })();
+  </script>
+
+  <script src="js/audio-io.js"></script>
+  <script src="js/feature-detect.js"></script>
+  <script src="js/version.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>
