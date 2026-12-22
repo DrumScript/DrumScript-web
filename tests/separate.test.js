@@ -95,10 +95,10 @@ async function openPage({
   page.runScript("js/feature-detect.js");
   await page.runModule("js/separate.js");
   const $ = (id) => page.document.getElementById(id);
-  if (!missingFeature) {
-    await waitFor(() => state.workers.length === 1);
-    state.workers[0].onmessage({ data: { type: "ready" } });
-  }
+  // if (!missingFeature) {
+  //   await waitFor(() => state.workers.length === 1);
+  //   state.workers[0].onmessage({ data: { type: "ready" } });
+  // }
   await waitFor(() => !/Checking/.test($("model-store-status").textContent));
   return { ...page, state, $ };
 }
@@ -114,9 +114,28 @@ function currentWorker(page) {
   return page.state.workers.at(-1);
 }
 
+// async function startRun(page) {
+//   page.$("btn-separate").click();
+//   await waitFor(() => currentWorker(page).sent.length > 0 || !page.$("preflight").hidden || /not accepted/.test(page.$("status-banner").textContent));
+// }
 async function startRun(page) {
   page.$("btn-separate").click();
-  await waitFor(() => currentWorker(page).sent.length > 0 || !page.$("preflight").hidden || /not accepted/.test(page.$("status-banner").textContent));
+  await waitFor(() => (currentWorker(page) && currentWorker(page).sent.length > 0) || !page.$("preflight").hidden
+    || /not accepted/.test(page.$("status-banner").textContent));
+}
+
+async function continueRun(page) {
+  if (!page.$("preflight").hidden) page.$("btn-preflight-continue").click();
+  const worker = await waitFor(() => {
+    const w = currentWorker(page);
+    return w && !w.terminated && w;
+  });
+  if (!worker.readySent) {
+    worker.readySent = true;
+    worker.onmessage({ data: { type: "ready" } });
+  }
+  await waitFor(() => worker.sent.length > 0);
+  return worker;
 }
 
 function finishRun(page, target = "drums") {
@@ -154,7 +173,8 @@ test("a song longer than 20 minutes is refused before anything is decoded", asyn
   await startRun(page);
   assert.match(page.$("status-banner").textContent, /21\.0 minutes long/);
   assert.match(page.$("status-banner").textContent, /longer than 20 minutes are not accepted/);
-  assert.equal(currentWorker(page).sent.length, 0);
+  // assert.equal(currentWorker(page).sent.length, 0);
+  assert.equal(page.state.workers.length, 0);
   assert.equal(page.$("preflight").hidden, true);
   assert.equal(page.$("btn-separate").disabled, false);
 });
@@ -164,7 +184,8 @@ test("a file larger than 500 MB is refused", async () => {
   chooseFile(page, { sizeMb: 600 });
   await startRun(page);
   assert.match(page.$("status-banner").textContent, /larger than 500 MB are not accepted/);
-  assert.equal(currentWorker(page).sent.length, 0);
+  // assert.equal(currentWorker(page).sent.length, 0);
+  assert.equal(page.state.workers.length, 0);
 });
 
 test("a long song and the first model download need confirmation, and Go back cancels", async () => {
@@ -172,12 +193,17 @@ test("a long song and the first model download need confirmation, and Go back ca
   chooseFile(page);
   await startRun(page);
   const notes = [...page.document.querySelectorAll("#preflight-list li")].map((li) => li.textContent);
-  assert.equal(notes.length, 2);
-  assert.match(notes[0], /11\.0 minutes long/);
-  assert.match(notes[1], /about 180 MB/);
+  // assert.equal(notes.length, 2);
+  // assert.match(notes[0], /11\.0 minutes long/);
+  // assert.match(notes[1], /about 180 MB/);
+  assert.equal(notes.length, 3);
+  assert.match(notes[0], /up to 5 GB of memory/);
+  assert.match(notes[1], /11\.0 minutes long/);
+  assert.match(notes[2], /about 180 MB/);
   page.$("btn-preflight-back").click();
   await waitFor(() => page.$("status-banner").textContent === "Not started.");
-  assert.equal(currentWorker(page).sent.length, 0);
+  // assert.equal(currentWorker(page).sent.length, 0);
+  assert.equal(page.state.workers.length, 0);
   assert.equal(page.$("preflight").hidden, true);
 });
 
@@ -187,8 +213,9 @@ test("Continue starts the run with the chosen part and format", async () => {
   page.document.querySelector('input[name="target"][value="bass"]').checked = true;
   page.document.querySelector('input[name="out-format"][value="mp3"]').checked = true;
   await startRun(page);
-  page.$("btn-preflight-continue").click();
-  await waitFor(() => currentWorker(page).sent.length === 1);
+  // page.$("btn-preflight-continue").click();
+  // await waitFor(() => currentWorker(page).sent.length === 1);
+  await continueRun(page);
   const message = currentWorker(page).sent[0];
   assert.equal(message.action, "separate");
   assert.equal(message.target, "bass");
@@ -205,11 +232,26 @@ test("low memory and phones are warned about before a run", async () => {
   assert.match(notes, /phone or tablet/);
 });
 
-test("a short song on a desktop with the model stored starts without a confirmation", async () => {
+// test("a short song on a desktop with the model stored starts without a confirmation", async () => {
+//   const page = await openPage({ deviceMemory: 16 });
+//   chooseFile(page);
+//   await startRun(page);
+//   assert.equal(page.$("preflight").hidden, true);
+//   assert.equal(currentWorker(page).sent.length, 1);
+// });
+test("a short song on a desktop with the model stored shows only the memory notice, and only on the first run", async () => {
   const page = await openPage({ deviceMemory: 16 });
   chooseFile(page);
   await startRun(page);
+  const notes = [...page.document.querySelectorAll("#preflight-list li")].map((li) => li.textContent);
+  assert.equal(notes.length, 1);
+  assert.match(notes[0], /up to 5 GB of memory/);
+  await continueRun(page);
+  finishRun(page, "drums");
+  await waitFor(() => page.$("status-banner").textContent === "Done");
+  await startRun(page);
   assert.equal(page.$("preflight").hidden, true);
+  await continueRun(page);
   assert.equal(currentWorker(page).sent.length, 1);
 });
 
@@ -226,7 +268,8 @@ test("bass results are labelled and named as bass, and the used worker is replac
   chooseFile(page, { name: "My Song.wav" });
   page.document.querySelector('input[name="target"][value="bass"]').checked = true;
   await startRun(page);
-  const usedWorker = currentWorker(page);
+  // const usedWorker = currentWorker(page);
+  const usedWorker = await continueRun(page);
   finishRun(page, "bass");
   await waitFor(() => page.$("status-banner").textContent === "Done");
   const links = [...page.document.querySelectorAll("#output-content a[download]")].map((a) => a.getAttribute("download"));
@@ -234,7 +277,8 @@ test("bass results are labelled and named as bass, and the used worker is replac
   assert.match(page.$("output-content").textContent, /Bass stem/);
   assert.match(page.$("output-content").textContent, /Backing track \(no bass\)/);
   assert.equal(usedWorker.terminated, true);
-  assert.equal(page.state.workers.length, 2);
+  // assert.equal(page.state.workers.length, 2);
+  assert.equal(page.state.workers.length, 1);
   assert.deepEqual(page.state.events.at(-1), { path: "separation-complete", title: "Separation complete (bass, WebGPU, wav)", event: true });
   assert.equal(page.$("btn-cancel").hidden, true);
 });
@@ -243,6 +287,7 @@ test("download events name the part and format but not the file", async () => {
   const page = await openPage();
   chooseFile(page);
   await startRun(page);
+  await continueRun(page);
   finishRun(page, "drums");
   await waitFor(() => page.$("status-banner").textContent === "Done");
   const output = page.$("output-content");
@@ -268,13 +313,14 @@ test("Cancel stops the run, replaces the worker and lets the user run again", as
   const page = await openPage();
   chooseFile(page);
   await startRun(page);
-  const running = currentWorker(page);
+  // const running = currentWorker(page);
+  const running = await continueRun(page);
   page.$("btn-cancel").click();
   await waitFor(() => /Cancelled/.test(page.$("status-banner").textContent));
   assert.equal(running.terminated, true);
   assert.equal(page.state.events.at(-1).path, "separation-cancelled");
   assert.equal(page.$("btn-cancel").hidden, true);
-  currentWorker(page).onmessage({ data: { type: "ready" } });
+  // currentWorker(page).onmessage({ data: { type: "ready" } });
   assert.equal(page.$("btn-separate").disabled, false);
 });
 
@@ -289,10 +335,37 @@ test("leaving the page stops the worker and releases the result links", async ()
   const page = await openPage();
   chooseFile(page);
   await startRun(page);
+  await continueRun(page);
   finishRun(page, "drums");
   await waitFor(() => page.$("status-banner").textContent === "Done");
-  const worker = currentWorker(page);
+  // const worker = currentWorker(page);
+  page.$("btn-separate").click();
+  const worker = await continueRun(page);
   page.window.dispatchEvent(new page.window.Event("pagehide"));
   assert.equal(worker.terminated, true);
   assert.equal(page.state.revoked.filter((u) => u === "blob:test").length >= 2, true);
+});
+
+test("opening the page starts no worker; it starts when Separate is pressed", async () => {
+  const page = await openPage();
+  assert.equal(page.state.workers.length, 0);
+  chooseFile(page);
+  assert.equal(page.state.workers.length, 0);
+  await startRun(page);
+  await continueRun(page);
+  assert.equal(page.state.workers.length, 1);
+  assert.equal(page.state.workers[0].options.type, "module");
+});
+
+test("Cancel while the engine is still starting stops cleanly", async () => {
+  const page = await openPage();
+  chooseFile(page);
+  await startRun(page);
+  page.$("btn-preflight-continue").click();
+  const worker = await waitFor(() => currentWorker(page));
+  page.$("btn-cancel").click();
+  await waitFor(() => /Cancelled/.test(page.$("status-banner").textContent));
+  assert.equal(worker.terminated, true);
+  assert.equal(worker.sent.length, 0);
+  assert.equal(page.$("btn-separate").disabled, false);
 });
