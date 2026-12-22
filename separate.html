@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- <title>DrumScript Web: Separate Drums</title> -->
+  <!-- <title>DrumScript-web: Extract Drums and Create Backing Track</title> -->
+  <title>DrumScript-web: Extract Drums or Bass</title>
+
+  <!-- Favicons: dark for light OS theme, light for dark OS theme -->
+  <!--
+  <link
+    rel="icon"
+    href="assets/logo_dark.svg"
+    type="image/svg+xml"
+    media="(prefers-color-scheme: light)"
+  >
+  <link
+    rel="icon"
+    href="assets/logo_light.svg"
+    type="image/svg+xml"
+    media="(prefers-color-scheme: dark)"
+  >
+  -->
+  <!-- Tab icon: one SVG that turns white when the browser or OS is in dark mode -->
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script data-goatcounter="https://drumscript-web.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ====== Theme toggle (same as index.html) ====== -->
+  <button
+    class="theme-toggle"
+    id="theme-toggle"
+    aria-label="Toggle light/dark theme"
+    title="Toggle light/dark theme"
+  ></button>
+
+  <!-- ====== GitHub link (DrumScript-web repo) ====== -->
+  <a
+    class="gh-link"
+    href="https://github.com/DrumScript/DrumScript-web"
+    target="_blank"
+    rel="noopener"
+    aria-label="DrumScript-web on GitHub"
+    title="DrumScript-web on GitHub"
+  >
+    <!-- GitHub mark (Octicons, MIT licence) -->
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2
+          0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0
+          0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16
+          1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51
+          1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68
+          1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/>
+    </svg>
+  </a>
+
+  <!-- ====== Hero ====== -->
+  <section class="hero">
+    <!-- Previous logo (fixed, no theme swap):
+    <img
+      src="assets/logo_light.svg"
+      alt="DrumScript logo"
+      class="hero-logo"
+    >
+    -->
+    <img
+      id="hero-logo"
+      src="assets/logo_dark.svg"
+      alt="DrumScript logo"
+      class="hero-logo"
+    >
+    <!-- <h1>Separation Test</h1> -->
+    <!-- <h1>Separate Drums</h1> -->
+    <!-- <h1>Extract Drums and Create Backing Track</h1> -->
+    <h1>Extract Drums or Bass</h1>
+    <!--
+    <p>
+      Test page for drum separation in the browser (Demucs v4, run locally
+      with ONNX Runtime Web). Upload a full track to get a drum stem and a
+      backing track with the drums removed. Nothing is uploaded anywhere.
+    </p>
+    -->
+    <!--
+    <p>
+      Upload a full track to get a drum stem and a backing track with the
+      drums removed. Everything runs locally in your browser. Nothing is
+      uploaded anywhere.
+    </p>
+    -->
+    <!--
+    <p>
+      Upload a full song to get two files: the drums on their own, and a
+      backing track with the drums removed. Everything runs in your browser,
+      and your audio stays on your device.
+    </p>
+    -->
+    <p>
+      Upload a full song to get two files: the drums or the bass on their
+      own, and a backing track with that part removed. Everything runs in
+      your browser, and your audio stays on your device.
+      <a href="#notes">How it works and what is downloaded</a> is explained
+      below.
+    </p>
+  </section>
+
+  <!-- ====== Status ====== -->
+  <div id="status-banner">Choose a WAV or MP3 file</div>
+
+  <!-- ====== Upload ====== -->
+  <label class="upload-card" id="upload-card" for="file-input">
+    <strong>Drop a WAV or MP3 file here</strong>
+    <p>or click to browse</p>
+    <div id="file-name"></div>
+    <input
+      type="file"
+      id="file-input"
+      accept=".wav,.mp3,audio/wav,audio/mpeg"
+      hidden
+    >
+  </label>
+
+  <!-- ====== Action ====== -->
+  <section class="tools">
+    <div class="tool-card">
+      <!-- <h3>Separate Drums</h3> -->
+      <!-- <h3>Extract Drums and Create Backing Track</h3> -->
+      <h3>Extract and Create Backing Track</h3>
+      <p>
+        The model (about 180 MB) downloads on first use and is cached by the
+        browser after that. Uses WebGPU if available, otherwise WebAssembly
+        (much slower).
+      </p>
+
+      <div class="time-sig-group" id="target-group">
+        <label>
+          <input
+            type="radio"
+            name="target"
+            value="drums"
+            checked
+          > Drums
+        </label>
+        <label>
+          <input
+            type="radio"
+            name="target"
+            value="bass"
+          > Bass
+        </label>
+      </div>
+
+      <!-- Output format selector (defaults to the input file's format) -->
+      <div class="time-sig-group" id="format-group">
+        <label>
+          <input
+            type="radio"
+            name="out-format"
+            value="wav"
+            checked
+          > WAV
+        </label>
+        <label>
+          <input
+            type="radio"
+            name="out-format"
+            value="mp3"
+          > MP3 (320 kbps)
+        </label>
+      </div>
+
+      <div class="preflight" id="preflight" hidden>
+        <ul id="preflight-list"></ul>
+        <div class="preflight-actions">
+          <button class="btn" id="btn-preflight-continue" type="button">Continue</button>
+          <button class="btn-outline" id="btn-preflight-back" type="button">Go back</button>
+        </div>
+      </div>
+
+      <button class="btn" id="btn-separate" disabled>Separate</button>
+      <button class="btn-outline" id="btn-cancel" type="button" hidden>Cancel</button>
+      <div class="progress-wrap" id="progress-wrap">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Results ====== -->
+  <section class="output-panel" id="output-panel">
+    <h2>Results</h2>
+    <div id="output-content"></div>
+  </section>
+
+  <!-- ====== Notices ====== -->
+  <section class="notice" id="notes">
+    <h3>Before you start</h3>
+    <p>
+      Separation takes time. With WebGPU it takes roughly as long as the track
+      itself, so a 10 minute song takes about 10 minutes. Without WebGPU it can
+      take several times longer.
+    </p>
+    <!--
+    <p>
+      It uses a lot of memory, so your computer may slow down while it runs.
+      Closing other apps and browser tabs helps.
+    </p>
+    -->
+    <p>
+      It can use up to 5 GB of memory. If your computer runs short of memory,
+      it uses swap (space on its disk) instead, which slows it down. Closing
+      other apps and browser tabs helps. The memory is freed when the run
+      ends, when you press <strong>Cancel</strong>, or when you leave the page.
+    </p>
+    <p>
+      Before it starts, the page checks the length of the song and your
+      device, and asks you to confirm if the run may be slow or heavy. Songs
+      longer than 20 minutes are not accepted. You can press
+      <strong>Cancel</strong> at any time to stop and free the memory.
+    </p>
+  </section>
+
+  <!--
+  <section class="notice">
+    <h3>About this step</h3>
+    <p>
+      Drum separation uses Demucs, a pre-trained machine learning model, to
+      split a full track into stems. It is an optional step that runs only on
+      this page.
+    </p>
+    <p>
+      DrumScript's transcription (tempo, onset detection, classification and
+      notation) is separate from this step. It is deterministic and uses no
+      machine learning: the same drum audio always gives the same result.
+    </p>
+  </section>
+  -->
+  <section class="notice">
+    <h3>What this page does</h3>
+    <!--
+    <p>
+      A finished song has every instrument mixed together. This page splits
+      it into parts, called stems, and gives you two of them: the drums on
+      their own (the drum stem), and everything else (the backing track).
+      This is called stem extraction or source separation.
+    </p>
+    -->
+    <p>
+      A finished song has every instrument mixed together. This page splits
+      it into four parts, called stems: drums, bass, vocals and other
+      instruments. It gives you the part you choose on its own (the drum
+      stem or the bass stem), and everything else mixed together (the
+      backing track). This is called stem extraction or source separation.
+    </p>
+    <p>
+      The splitting is done by Demucs v4, a machine learning model made by
+      researchers at Meta AI. The model learned to separate instruments from
+      a large collection of example recordings, so its output is an
+      estimate: some sound from other instruments can remain in the
+      extracted stem, and some of the extracted part can remain in the
+      backing track.
+    </p>
+    <p>
+      This page is optional and separate from transcription. DrumScript's
+      transcription engine, on the <a href="index.html">main page</a>, uses
+      no machine learning: it measures each drum hit and applies fixed rules,
+      so the same audio always gives the same result. To transcribe a full
+      song, download the drum stem here and load it on the main page.
+      DrumScript transcribes drums only; the bass stem is for listening,
+      practice and playing along.
+    </p>
+  </section>
+
+  <section class="notice">
+    <h3>What is downloaded, and what stays on your device</h3>
+    <ul>
+      <li>
+        When you press <strong>Separate</strong>, your browser downloads the
+        code that runs the model (ONNX Runtime Web and demucs-web) from the
+        jsDelivr content delivery network.
+      </li>
+      <li>
+        The first time you press <strong>Separate</strong>, your browser
+        downloads the Demucs model file (about 180 MB) from Hugging Face. It
+        is kept in this site's browser storage so it is not downloaded again.
+        To remove it, use the button below or clear this site's data in your
+        browser settings (see the <a href="faq.html#clean-up">FAQ</a>).
+      </li>
+      <li>
+        If you choose MP3 output, an MP3 encoder is also downloaded from
+        jsDelivr.
+      </li>
+      <li>
+        A visit counter (GoatCounter) records that the page was opened and
+        whether a separation finished, and whether drums or bass were chosen.
+        It sets no cookies and receives no audio or file names. See the
+        <a href="faq.html#tracking">FAQ</a>.
+      </li>
+      <li>
+        Your audio file is never uploaded. It is read, split and saved as new
+        files inside your browser. The results stay in this tab until you
+        download them, and are removed when you leave or close the tab.
+      </li>
+    </ul>
+    <div class="model-store">
+      <span id="model-store-status">Checking stored model...</span>
+      <button class="btn-outline" id="btn-remove-model" type="button" disabled>Remove downloaded model</button>
+    </div>
+  </section>
+
+  <!-- ====== Credits ====== -->
+  <section class="notice credits" id="credits">
+    <h3>Credits</h3>
+    <ul>
+      <li>
+        <a href="https://github.com/adefossez/demucs" target="_blank" rel="noopener">Demucs v4</a>
+        (Hybrid Transformer Demucs) by Simon Rouard, Francisco Massa and
+        Alexandre Défossez (Meta AI), MIT licence.
+        <a href="https://arxiv.org/abs/2211.08553" target="_blank" rel="noopener">Paper</a>.
+      </li>
+      <li>
+        <a href="https://github.com/timcsy/demucs-web" target="_blank" rel="noopener">demucs-web</a>
+        by timcsy, MIT licence: the browser version of Demucs used here. Its
+        ONNX model is hosted on
+        <a href="https://huggingface.co/timcsy/demucs-web-onnx" target="_blank" rel="noopener">Hugging Face</a>.
+      </li>
+      <li>
+        <a href="https://github.com/microsoft/onnxruntime" target="_blank" rel="noopener">ONNX Runtime Web</a>
+        by Microsoft, MIT licence: runs the model with WebGPU or WebAssembly.
+      </li>
+      <li>
+        <a href="https://github.com/arseneyr/wasm-media-encoders" target="_blank" rel="noopener">wasm-media-encoders</a>
+        by arseneyr, MIT licence, using the
+        <a href="https://lame.sourceforge.io/" target="_blank" rel="noopener">LAME</a>
+        MP3 encoder (LGPL): MP3 output.
+      </li>
+    </ul>
+  </section>
+
+  <!-- ====== Footer ====== -->
+  <!-- Previous footer:
+  <footer>
+    <a href="index.html">Back to DrumScript Web</a>
+    &middot;
+    <a
+      href="https://github.com/DrumScript/DrumScript"
+      target="_blank"
+      rel="noopener"
+    >DrumScript</a>
+    &middot; Apache-2.0
+  </footer>
+  -->
+  <footer>
+    <div class="footer-actions">
+      <a
+        class="btn-outline"
+        href="https://github.com/DrumScript/DrumScript-web/issues/new"
+        target="_blank"
+        rel="noopener"
+      >
+        <!-- Issue icon (Octicons, MIT licence) -->
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/>
+          <path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Z"/>
+        </svg>
+        Report an issue
+      </a>
+    </div>
+    <nav class="footer-nav" aria-label="Site pages">
+      <a href="about.html">About</a>
+      <a href="faq.html">FAQ</a>
+      <a href="developer.html">Developers</a>
+      <a href="about.html#contact">Contact</a>
+    </nav>
+    <!-- <a href="index.html">Back to DrumScript Web</a> -->
+    <a href="index.html">Back to DrumScript-web</a>
+    &middot;
+    <a
+      href="https://github.com/DrumScript/DrumScript"
+      target="_blank"
+      rel="noopener"
+    >DrumScript</a>
+    <span id="ds-version"></span>
+    &middot; Apache-2.0
+  </footer>
+
+  <!-- ====== Scripts ====== -->
+  <!-- Theme toggle: same logic and storage key as index.html, so the
+       chosen theme carries across both pages. -->
+  <script>
+    "use strict";
+    (function () {
+      var root = document.documentElement;
+      var toggle = document.getElementById("theme-toggle");
+      var logo = document.getElementById("hero-logo");
+
+      // Logo paths per theme
+      var logos = {
+        dark: "assets/logo_dark.svg",
+        light: "assets/logo_light.png",
+      };
+
+      // Icons for the toggle button
+      var icons = { dark: "☀", light: "☾" };
+
+      function applyTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        toggle.textContent = icons[theme];
+        logo.src = logos[theme];
+        try {
+          localStorage.setItem("ds-theme", theme);
+        } catch (_) {
+          // storage unavailable
+        }
+      }
+
+      // On load: check saved preference, else default to dark
+      var saved = null;
+      try {
+        saved = localStorage.getItem("ds-theme");
+      } catch (_) {
+        // storage unavailable
+      }
+      if (saved === "light" || saved === "dark") {
+        applyTheme(saved);
+      } else {
+        applyTheme("dark");
+      }
+
+      toggle.addEventListener("click", function () {
+        var current = root.getAttribute("data-theme");
+        applyTheme(current === "light" ? "dark" : "light");
+      });
+    })();
+  </script>
+
+  <script src="js/feature-detect.js"></script>
+  <script src="js/version.js"></script>
+  <script type="module" src="js/separate.js"></script>
+</body>
+</html>
