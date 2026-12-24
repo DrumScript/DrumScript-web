@@ -1,7 +1,7 @@
 # DrumScript-web
 
 <!--date_added:tues-10-nov-2026-->
-<!--date_updated: sat-19-dec-2026-->
+<!--date_updated: thurs-24-dec-2026-->
 
 *In development*
 >
@@ -39,6 +39,10 @@ Free browser-based drum transcription and tempo detection. Powered by the [DrumS
 - About and FAQ pages, linked from the footer of every page
 - Memory from each run is released afterwards, and when the page is closed
 - Files longer than 20 minutes are refused, and heavy runs ask for confirmation first
+- Nothing heavy loads until it is needed: Python loads when a file is chosen, the separation engine when Separate is pressed
+- A memory notice (up to 5 GB, may use swap) is shown before the first run on each page
+- Python is closed after 10 minutes without use, to free memory
+- A "For developers" page (`developer.html`) explains which code runs when, the messages between pages and workers, memory use and every third-party library
 - Visits and actions are counted with [GoatCounter](https://gc.zgo.at/count.js), without cookies or audio data
 
 ---
@@ -55,6 +59,7 @@ Free browser-based drum transcription and tempo detection. Powered by the [DrumS
 ├── README.md
 ├── SECURITY.md
 ├── about.html
+├── developer.html
 ├── assets
 ├── faq.html
 ├── index.html
@@ -82,16 +87,16 @@ Free browser-based drum transcription and tempo detection. Powered by the [DrumS
 ### Tempo Detection and Transcribe (`index.html`)
 
 1. You upload a WAV or MP3 drum stem in your browser.
-2. Pyodide (Python compiled to WebAssembly) loads the real `drumscript` package from PyPI at runtime.
+2. Pyodide (Python compiled to WebAssembly) loads the real `drumscript` package from PyPI at runtime. This starts when you choose a file, not when the page opens.
 3. All processing happens locally -- nothing is uploaded to a server.
-4. After each run, the Python variables and output files from that run are removed and the garbage collector runs.
+4. After each run, the Python variables and output files from that run are removed and the garbage collector runs. Before the first run, a notice says that a run can use up to 5 GB of memory. Python is closed after 10 minutes without use and restarts when a button is pressed.
 
 DrumScript is deterministic and uses no machine learning: the same drum audio always gives the same result.
 
 ### Extract Drums or Bass (`separate.html`)
 
-1. You upload a full track (WAV or MP3) and choose drums or bass.
-2. The page checks the file and device: files over 500 MB or 20 minutes are refused; files over 10 minutes, devices reporting 4 GB of memory or less, phones and tablets, and the first model download each need confirmation.
+1. You upload a full track (WAV or MP3) and choose drums or bass. The separation engine starts only when you press Separate.
+2. The page shows a memory notice before the first run, and checks the file and device: files over 500 MB or 20 minutes are refused; files over 10 minutes, devices reporting 4 GB of memory or less, phones and tablets, and the first model download each need confirmation.
 3. The Demucs v4 model (about 180 MB) downloads on first use and is cached by the browser after that. A "Remove downloaded model" button deletes it.
 4. The model runs locally with ONNX Runtime Web, using WebGPU if available, otherwise WebAssembly. A Cancel button stops the run and frees its memory.
 5. You download the chosen stem and the backing track (the other three stems mixed) as WAV (16-bit) or MP3 (320 kbps).

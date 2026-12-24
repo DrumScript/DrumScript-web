@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DrumScript-web: FAQ</title>
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script data-goatcounter="https://drumscript-web.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ====== Theme toggle ====== -->
+  <button
+    class="theme-toggle"
+    id="theme-toggle"
+    aria-label="Toggle light/dark theme"
+    title="Toggle light/dark theme"
+  ></button>
+
+  <!-- ====== GitHub link (DrumScript-web repo) ====== -->
+  <a
+    class="gh-link"
+    href="https://github.com/DrumScript/DrumScript-web"
+    target="_blank"
+    rel="noopener"
+    aria-label="DrumScript-web on GitHub"
+    title="DrumScript-web on GitHub"
+  >
+    <!-- GitHub mark (Octicons, MIT licence) -->
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2
+          0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0
+          0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16
+          1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51
+          1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68
+          1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/>
+    </svg>
+  </a>
+
+  <!-- ====== Hero ====== -->
+  <section class="hero">
+    <img
+      id="hero-logo"
+      src="assets/logo_dark.svg"
+      alt="DrumScript logo"
+      class="hero-logo"
+    >
+    <h1>Frequently asked questions</h1>
+    <p>
+      Answers for everyone first, then technical detail for developers.
+    </p>
+    <div class="page-links">
+      <a href="#general">General</a>
+      <a href="#using">Using the site</a>
+      <a href="#privacy">Privacy and downloads</a>
+      <a href="#browsers">Browsers and devices</a>
+      <a href="#technical">Technical</a>
+    </div>
+  </section>
+
+  <section class="notice" id="general">
+    <h2>General</h2>
+    <details class="faq-item" id="what-is-this">
+      <summary>What is DrumScript-web?</summary>
+      <p>
+        A free website that turns a recording of drums into sheet music. You give it an audio file of drums and it gives you the tempo, a PDF
+        of the drum part, a MIDI file and a JSON data file. It runs entirely in your web browser.
+      </p>
+    </details>
+    <details class="faq-item" id="what-is-drumscript">
+      <summary>What is DrumScript?</summary>
+      <p>
+        DrumScript is the open-source Python package that does the transcription. This site runs it in your browser. See <a
+        href="about.html#drumscript">About</a> for more.
+      </p>
+    </details>
+    <details class="faq-item" id="free">
+      <summary>Is it free? Do I need an account?</summary>
+      <p>
+        Yes, it is free, and no account is needed. The code is open source under the Apache-2.0 licence.
+      </p>
+    </details>
+    <details class="faq-item" id="deterministic">
+      <summary>What does "deterministic" mean?</summary>
+      <p>
+        It means the result comes from fixed rules applied to measurements of the sound, not from a model that learned from training data. The
+        same audio always gives the same result, and every decision can be traced back to a measurement. See <a
+        href="about.html#deterministic">Why deterministic</a>.
+      </p>
+    </details>
+    <details class="faq-item" id="ai">
+      <summary>Does it use AI or machine learning?</summary>
+      <ul>
+        <li><strong>Transcription and tempo detection:</strong> no. DrumScript uses signal processing and fixed rules.</li>
+        <li><strong>Extract Drums or Bass page:</strong> yes. It uses Demucs, a machine learning model, to split a song into stems.</li>
+        <li><strong>Development:</strong> large language model (LLM) tools have been used to help write code. Everything is reviewed and
+        tested by a person before it is released.</li>
+      </ul>
+    </details>
+    <details class="faq-item" id="accuracy">
+      <summary>How accurate is it?</summary>
+      <p>
+        DrumScript is in development (public alpha), so results will contain mistakes. It was first calibrated on fast-paced metal drumming,
+        so other styles such as jazz and funk are less accurate for now. Use the results as a starting point and check them by ear.
+      </p>
+      <p>
+        You can help: <a href="https://github.com/DrumScript/DrumScript/issues/new?template=submit_results.yml" target="_blank"
+        rel="noopener">share your results</a> with a note on what was right or wrong.
+      </p>
+    </details>
+  </section>
+
+  <section class="notice" id="using">
+    <h2>Using the site</h2>
+    <details class="faq-item" id="which-audio">
+      <summary>What audio should I use?</summary>
+      <ul>
+        <li><strong>Tempo Detection and Transcribe</strong> need drums only (a drum stem), as a WAV or MP3 file.</li>
+        <li>If you have a full song, open <a href="separate.html">Extract Drums or Bass</a> first, download the drum stem,
+        then load that file on the main page.</li>
+        <li>A clean, well-balanced recording gives better results than a live room recording with a lot of reverb.</li>
+      </ul>
+    </details>
+    <details class="faq-item" id="outputs">
+      <summary>What do the output files do?</summary>
+      <ul>
+        <li><strong>PDF:</strong> drum sheet music you can print or read on screen.</li>
+        <li><strong>MIDI (.mid):</strong> the drum hits as notes, which you can open in a music program such as GarageBand, Logic Pro, Ableton
+        Live, Cubase or MuseScore.</li>
+        <li><strong>JSON:</strong> the detected hits as data, for developers.</li>
+      </ul>
+    </details>
+    <details class="faq-item" id="bass">
+      <summary>Can I extract the bass, for bass players?</summary>
+      <p>
+        Yes. On the <a href="separate.html">Extract Drums or Bass</a> page, choose <strong>Bass</strong>. You get the bass on its own and a
+        backing track with the bass removed, to practise or play along with. Extracting bass takes the same time as extracting drums. DrumScript
+        transcribes drums only, so the bass stem cannot be transcribed on the main page.
+      </p>
+    </details>
+    <details class="faq-item" id="time-signatures">
+      <summary>Which time signatures are supported?</summary>
+      <p>
+        4/4 and 3/4. Other time signatures, starting with 6/8, will be added once the sheet music layout supports them.
+      </p>
+    </details>
+    <details class="faq-item" id="buttons-disabled">
+      <summary>Why can I not press Detect Tempo or Transcribe?</summary>
+      <!--
+      <p>
+        The buttons turn on when two things are ready: the Python runtime has finished loading (the bar at the top says so) and you have
+        chosen an audio file.
+      </p>
+      -->
+      <p>
+        The buttons turn on when you have chosen an audio file. Python starts loading at the same moment; if you press a button before it
+        has finished, the run starts as soon as it is ready (the bar at the top shows the progress).
+      </p>
+    </details>
+    <details class="faq-item" id="first-load">
+      <summary>Why does the main page take a while to load the first time?</summary>
+      <!--
+      <p>
+        The first visit downloads a Python runtime and the packages DrumScript needs, which can take a minute or more on a slow connection.
+        Your browser usually keeps a copy, so later visits are faster.
+      </p>
+      -->
+      <p>
+        When you choose a file for the first time, the page downloads a Python runtime and the packages DrumScript needs, which can take a
+        minute or more on a slow connection. Nothing is downloaded or loaded before you choose a file. Your browser usually keeps a copy, so
+        later visits are faster.
+      </p>
+    </details>
+    <details class="faq-item" id="separation-time">
+      <summary>Why does Extract Drums or Bass take so long?</summary>
+      <p>
+        Splitting a song is heavy work. With WebGPU (your graphics processor) it takes roughly as long as the song itself. Without WebGPU it
+        runs on the processor (WebAssembly) and can take several times longer.
+      </p>
+    </details>
+  </section>
+
+  <section class="notice" id="privacy">
+    <h2>Privacy and downloads</h2>
+    <details class="faq-item" id="uploaded">
+      <summary>Is my audio uploaded anywhere?</summary>
+      <p>
+        No. Your file is read and processed inside your browser and never leaves your device. The output files exist only in the open tab
+        until you download them.
+      </p>
+    </details>
+    <details class="faq-item" id="downloads">
+      <summary>What does the site download?</summary>
+      <ul>
+        <li><strong>Main page, when you choose a file:</strong> Pyodide (Python for the browser) and scientific packages such as NumPy and
+        SciPy from the jsDelivr content delivery network, then DrumScript and the Python packages it uses (such as librosa, music21 and
+        ReportLab) from PyPI.</li>
+        <li><strong>Extract Drums or Bass page:</strong> ONNX Runtime Web and demucs-web from jsDelivr when you press Separate, and the
+        Demucs model file (about 180 MB) from Hugging Face the first time you press Separate. If you choose MP3, an MP3 encoder is also
+        downloaded from jsDelivr.</li>
+        <li>The current DrumScript version is read from PyPI to show in the footer.</li>
+        <li>Every page: the GoatCounter counting script, from gc.zgo.at.</li>
+      </ul>
+    </details>
+    <!--
+    <details class="faq-item" id="remove-downloads">
+      <summary>How do I remove the downloaded files?</summary>
+      <p>
+        Clear this site's data (cookies and site data, or website data) in your browser settings. This removes the stored Demucs model and any
+        cached files. They are downloaded again the next time you use the site.
+      </p>
+    </details>
+    -->
+    <details class="faq-item" id="clean-up">
+      <summary>How do I clean up after using the site?</summary>
+      <ul>
+        <li><strong>Memory:</strong> the site frees memory after each run. Closing the tab frees everything that is left.</li>
+        <li><strong>The Demucs model (about 180 MB):</strong> on the <a href="separate.html">Extract Drums or Bass</a> page, press
+        <strong>Remove downloaded model</strong>.</li>
+        <li><strong>Everything the site stored</strong> (the model and your theme choice):
+          <ul>
+            <li>Chrome and Edge: click the icon to the left of the address, choose <strong>Site settings</strong>, then <strong>Delete
+            data</strong>.</li>
+            <li>Firefox: click the padlock to the left of the address, then <strong>Clear cookies and site data</strong>.</li>
+            <li>Safari: open <strong>Settings</strong>, then <strong>Privacy</strong>, <strong>Manage Website Data</strong>, search for the
+            site and press <strong>Remove</strong>.</li>
+          </ul>
+        </li>
+        <li><strong>Cached program files</strong> (Pyodide, Python packages, ONNX Runtime): your browser removes these over time. To remove
+        them now, clear <strong>Cached images and files</strong> (Chrome, Edge), <strong>Cached web content</strong> (Firefox) or use
+        <strong>Clear History</strong> (Safari).</li>
+        <li><strong>Files you downloaded</strong> (PDF, MIDI, JSON, WAV, MP3) are in your Downloads folder. Delete them there if you no longer
+        need them.</li>
+      </ul>
+    </details>
+    <details class="faq-item" id="tracking">
+      <summary>Does the site track me?</summary>
+      <p>
+        The site counts visits and button presses with <a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter</a>,
+        so we know how many
+        people use it and which tools work. GoatCounter sets no cookies, stores nothing in your browser and does not store your IP address.
+      </p>
+      <ul>
+        <li><strong>Sent for each page view:</strong> the page address and title, the site you came from, your browser and operating system,
+        your screen size and your country.</li>
+        <li><strong>Sent for each button press counted:</strong> the name of the action, for example "Transcription complete (4/4)" or
+        "Download PDF".</li>
+        <li><strong>Never sent:</strong> your audio, your file names or your results.</li>
+      </ul>
+      <p>
+        If you block the counter with a content blocker, the site works the same. The site has no accounts and no adverts, and it remembers
+        your light or dark theme choice in your browser. It is hosted on GitHub Pages, and the download sites listed above receive normal web
+        requests from your browser. See the <a href="https://www.goatcounter.com/privacy" target="_blank" rel="noopener">GoatCounter privacy
+        policy</a> and the
+        <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank"
+        rel="noopener">GitHub privacy statement</a>.
+      </p>
+    </details>
+    <details class="faq-item" id="why-goatcounter">
+      <summary>Why does the site use GoatCounter?</summary>
+      <ul>
+        <li>It counts visits without cookies and without storing personal data, which fits the aim of this site.</li>
+        <li>It is open source, and its hosted service is free for non-commercial use, so a free project with no budget can use it.</li>
+        <li>Its author offers it for free because most analytics services are priced for businesses, and even a small subscription is a
+        barrier for personal projects. Many people use Google Analytics only because it is free, so a free alternative that does not track
+        people helps make tracking less common.</li>
+      </ul>
+      <p>
+        GoatCounter's aims also match DrumScript-web's:
+      </p>
+      <ul>
+        <li>It counts events, such as "Transcription complete", instead of collecting as much data as possible.</li>
+        <li>It can be used without a cookie or GDPR consent banner, so visitors are not interrupted.</li>
+        <li>Its dashboard is simple, so the numbers can be read without technical knowledge.</li>
+        <li>It works with any browser and with assistive technology such as screen readers.</li>
+        <li>It can be self-hosted, so DrumScript-web could run its own counter in future without changing provider.</li>
+      </ul>
+      <p>
+        The author's own explanation is on the GoatCounter website:
+        <a href="https://www.goatcounter.com/why" target="_blank" rel="noopener">Why GoatCounter?</a>
+      </p>
+    </details>
+  </section>
+
+  <section class="notice" id="browsers">
+    <h2>Browsers and devices</h2>
+    <details class="faq-item" id="which-browsers">
+      <summary>Which browsers work?</summary>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Browser</th><th>Main page</th><th>Extract Drums or Bass page</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Chrome and Edge 113 or later</td><td>Yes</td><td>Yes, with WebGPU on Windows, macOS and ChromeOS</td></tr>
+            <tr><td>Firefox 114 or later</td><td>Yes</td><td>Yes. WebGPU on Windows (Firefox 141 or later) and Apple silicon Macs (Firefox
+            145 or later); otherwise WebAssembly, which is slower</td></tr>
+            <tr><td>Safari 16.4 or later (Mac)</td><td>Yes</td><td>Yes. WebGPU from Safari 26; otherwise WebAssembly, which is slower</td></tr>
+            <tr><td>Phones and tablets</td><td>May work for short files</td><td>Not recommended: it needs more memory than most phones
+            allow a web page</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        A desktop or laptop computer with a recent browser gives the best results. If the page says your browser is missing a feature, update
+        it or try another browser.
+      </p>
+    </details>
+    <details class="faq-item" id="slow-or-stuck">
+      <summary>The page is slow, stuck or crashed. What can I do?</summary>
+      <ul>
+        <li>Close other tabs and apps to free memory, then reload the page.</li>
+        <li>Try a shorter file, or cut the song into shorter sections.</li>
+        <li>Try another browser from the table above.</li>
+        <li>If it still fails, <a href="https://github.com/DrumScript/DrumScript-web/issues/new" target="_blank" rel="noopener">report an
+        issue</a> and include your browser, its version and the length of the file.</li>
+      </ul>
+    </details>
+    <details class="faq-item" id="memory-after">
+      <summary>Does the site keep using memory after a run?</summary>
+      <!--
+      <p>
+        No. After each run the site releases the audio and the working data, and the Extract Drums or Bass page shuts down the model. When you leave a
+        page, its download links and background workers are closed as well.
+      </p>
+      -->
+      <!--
+      <p>
+        No. After each run the site releases the audio and the working data, and the Extract Drums or Bass page shuts down the model.
+        Pressing <strong>Cancel</strong> during a separation stops it and frees its memory straight away. When you leave a page, its download
+        links and background workers are closed as well. See also <a href="#clean-up">How do I clean up after using the site?</a>
+      </p>
+      -->
+      <p>
+        No. After each run the site releases the audio and the working data, and the Extract Drums or Bass page shuts down the model.
+        On the main page, Python itself is closed after 10 minutes without use. Pressing <strong>Cancel</strong> during a separation stops
+        it and frees its memory straight away. When you leave a page, its download links and background workers are closed as well. See also
+        <a href="#clean-up">How do I clean up after using the site?</a>
+      </p>
+    </details>
+    <details class="faq-item" id="safety">
+      <summary>Can this site harm my computer?</summary>
+      <p>
+        The site runs inside your browser's sandbox. It cannot read, change or delete files on your computer, and it only saves files when you
+        press <strong>Download</strong>. The realistic effects of a heavy run are:
+      </p>
+      <ul>
+        <li>up to 5 GB of memory in use during a run; if the computer runs short of memory, it uses swap (space on its disk) instead,
+        which slows it down;</li>
+        <li>your computer slowing down, its fans getting louder, or the battery draining faster;</li>
+        <li>the tab or browser closing if it runs out of memory, which loses the current run but nothing else;</li>
+        <li>about 180 MB of browser storage for the Demucs model, and the same amount of data to download it.</li>
+      </ul>
+      <p>
+        Computers protect themselves from heat by slowing down, so heavy work in a browser slows the computer rather than damaging it. To keep
+        runs within safe limits, the site:
+      </p>
+      <ul>
+        <li>does not load Python until you choose a file, or the separation engine until you press <strong>Separate</strong>;</li>
+        <li>does not start any heavy work until you press a button, and shows a memory notice before the first run;</li>
+        <li>does not accept files longer than 20 minutes, and warns you about files longer than 10 minutes;</li>
+        <li>before a separation, warns you if your device reports 4 GB of memory or less, if you are on a phone or tablet, and before the model
+        is downloaded for the first time, and waits for you to confirm;</li>
+        <li>lets you cancel a separation at any time, which stops it and frees its memory;</li>
+        <li>frees memory after every run, closes Python after 10 minutes without use, and frees everything when you leave the page.</li>
+      </ul>
+      <p>
+        A web page cannot set a hard limit on how much memory or swap the computer gives it; the browser and the operating system decide
+        that. The limits above control how much work the site accepts. See <a href="developer.html#memory">How the site uses memory</a> for
+        the details.
+      </p>
+    </details>
+    <details class="faq-item" id="safari-icon">
+      <summary>Why is the tab icon always black in Safari?</summary>
+      <p>
+        Safari does not switch tab icons between light and dark mode. Other browsers show a white icon in dark mode.
+      </p>
+    </details>
+  </section>
+
+  <section class="notice" id="technical">
+    <h2>Technical (for developers)</h2>
+    <p>
+      The <a href="developer.html">For developers</a> page explains which code runs when, the messages between pages and workers, memory use
+      and every third-party library.
+    </p>
+    <details class="faq-item" id="how-python">
+      <summary>How does Python run in the browser?</summary>
+      <p>
+        The main page uses <a href="https://pyodide.org/" target="_blank" rel="noopener">Pyodide</a> 0.26.4, a version of Python compiled to
+        WebAssembly, in a Web Worker. It installs the latest <code>drumscript</code> release from PyPI with micropip (<code>deps=False</code>)
+        and calls the same DrumScript functions as the Python package, on the full file. Packages that cannot run in WebAssembly (such as
+        numba and soundfile) are replaced with empty stand-ins, and two librosa functions are patched for 32-bit WebAssembly.
+      </p>
+    </details>
+    <details class="faq-item" id="how-separation">
+      <summary>How does the Extract Drums or Bass page work?</summary>
+      <p>
+        It runs the Demucs v4 hybrid transformer model (htdemucs) through <a href="https://github.com/timcsy/demucs-web" target="_blank"
+        rel="noopener">demucs-web</a> and ONNX Runtime Web 1.21.0 in a module Web Worker, using WebGPU if available and WebAssembly otherwise.
+        The model is stored with the Cache API. It returns four stems (drums, bass, other, vocals); the chosen stem is kept and the other three
+        are mixed into the backing track. If either output would clip, both are turned down by the same amount.
+      </p>
+    </details>
+    <details class="faq-item" id="threads">
+      <summary>Why does WebAssembly run on one thread?</summary>
+      <p>
+        Multi-threaded WebAssembly needs SharedArrayBuffer, which needs the page to send cross-origin isolation headers (COOP and COEP).
+        GitHub Pages cannot set these headers, so the WebAssembly backend uses one thread. WebGPU does not need them.
+      </p>
+    </details>
+    <details class="faq-item" id="memory-tech">
+      <summary>How is memory released?</summary>
+      <ul>
+        <li>Main page: after each run, the Python variables from that run are removed, output files are deleted from Pyodide's in-memory
+        filesystem and the garbage collector runs. Old download links are revoked.</li>
+        <li>Extract Drums or Bass page: the worker is terminated after each run or on Cancel, which frees the model session and its WebGPU or
+        WebAssembly memory. <code>Remove downloaded model</code> calls <code>caches.delete()</code> on the model cache.</li>
+        <li>Both pages: on <code>pagehide</code>, workers are terminated and download links revoked.</li>
+      </ul>
+    </details>
+    <details class="faq-item" id="counting">
+      <summary>How are visits and actions counted?</summary>
+      <p>
+        Each page loads GoatCounter's <code>count.js</code>, which records a page view. The scripts call
+        <code>goatcounter.count()</code> with <code>event: true</code> for these actions:
+      </p>
+      <ul>
+        <li><code>tempo-complete</code>, <code>tempo-error</code></li>
+        <li><code>transcribe-complete</code>, <code>transcribe-error</code></li>
+        <li><code>download-pdf</code>, <code>download-json</code>, <code>download-mid</code></li>
+        <li><code>separation-complete</code> (with drums or bass, backend and format), <code>separation-error</code>,
+        <code>separation-cancelled</code>, <code>model-removed</code></li>
+        <li><code>download-drums-wav</code>, <code>download-bass-wav</code>, <code>download-backing-no-drums-wav</code>,
+        <code>download-backing-no-bass-wav</code> and the MP3 equivalents</li>
+      </ul>
+      <p>
+        <code>count.js</code> does not count visits from <code>localhost</code> or private network addresses, so local testing is not
+        counted.
+      </p>
+    </details>
+    <details class="faq-item" id="run-locally">
+      <summary>Can I run it locally?</summary>
+      <p>
+        Yes. There is no build step. Clone the repository and serve the folder with any local web server, for example <code>python3 -m
+        http.server 3000</code>, then open <code>http://localhost:3000</code>.
+      </p>
+    </details>
+    <details class="faq-item" id="contribute">
+      <summary>How can I contribute?</summary>
+      <p>
+        See <a href="about.html#involved">Get involved</a>. Site code is in <a href="https://github.com/DrumScript/DrumScript-web"
+        target="_blank" rel="noopener">DrumScript-web</a> and the transcription engine is in <a
+        href="https://github.com/DrumScript/DrumScript" target="_blank" rel="noopener">DrumScript</a>.
+      </p>
+    </details>
+  </section>
+
+  <section class="notice">
+    <h2>Another question?</h2>
+    <p>
+      Ask in <a href="https://github.com/orgs/DrumScript/discussions" target="_blank" rel="noopener">GitHub Discussions</a>
+      or email <a href="mailto:hello.drumscript@gmail.com">hello.drumscript@gmail.com</a>.
+    </p>
+  </section>
+
+  <!-- ====== Footer ====== -->
+  <footer>
+    <div class="footer-actions">
+      <a
+        class="btn-outline"
+        href="https://github.com/DrumScript/DrumScript-web/issues/new"
+        target="_blank"
+        rel="noopener"
+      >
+        <!-- Issue icon (Octicons, MIT licence) -->
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/>
+          <path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Z"/>
+        </svg>
+        Report an issue
+      </a>
+    </div>
+    <nav class="footer-nav" aria-label="Site pages">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="developer.html">Developers</a>
+      <a href="about.html#contact">Contact</a>
+    </nav>
+    <a
+      href="https://github.com/DrumScript/DrumScript"
+      target="_blank"
+      rel="noopener"
+    >DrumScript</a>
+    <span id="ds-version"></span>
+    &middot; Apache-2.0
+  </footer>
+
+  <!-- ====== Scripts ====== -->
+  <!-- Theme toggle: same logic and storage key as index.html -->
+  <script>
+    "use strict";
+    (function () {
+      var root = document.documentElement;
+      var toggle = document.getElementById("theme-toggle");
+      var logo = document.getElementById("hero-logo");
+
+      // Logo paths per theme
+      var logos = {
+        dark: "assets/logo_dark.svg",
+        light: "assets/logo_light.png",
+      };
+
+      // Icons for the toggle button
+      var icons = { dark: "☀", light: "☾" };
+
+      function applyTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        toggle.textContent = icons[theme];
+        logo.src = logos[theme];
+        try {
+          localStorage.setItem("ds-theme", theme);
+        } catch (_) {
+          // storage unavailable
+        }
+      }
+
+      // On load: check saved preference, else default to dark
+      var saved = null;
+      try {
+        saved = localStorage.getItem("ds-theme");
+      } catch (_) {
+        // storage unavailable
+      }
+      if (saved === "light" || saved === "dark") {
+        applyTheme(saved);
+      } else {
+        applyTheme("dark");
+      }
+
+      toggle.addEventListener("click", function () {
+        var current = root.getAttribute("data-theme");
+        applyTheme(current === "light" ? "dark" : "light");
+      });
+    })();
+  </script>
+
+  <script src="js/version.js"></script>
+</body>
+</html>

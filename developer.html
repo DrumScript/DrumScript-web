@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DrumScript-web: For developers</title>
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script data-goatcounter="https://drumscript-web.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ====== Theme toggle ====== -->
+  <button
+    class="theme-toggle"
+    id="theme-toggle"
+    aria-label="Toggle light/dark theme"
+    title="Toggle light/dark theme"
+  ></button>
+
+  <!-- ====== GitHub link (DrumScript-web repo) ====== -->
+  <a
+    class="gh-link"
+    href="https://github.com/DrumScript/DrumScript-web"
+    target="_blank"
+    rel="noopener"
+    aria-label="DrumScript-web on GitHub"
+    title="DrumScript-web on GitHub"
+  >
+    <!-- GitHub mark (Octicons, MIT licence) -->
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2
+          0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0
+          0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16
+          1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51
+          1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68
+          1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/>
+    </svg>
+  </a>
+
+  <!-- ====== Hero ====== -->
+  <section class="hero">
+    <img
+      id="hero-logo"
+      src="assets/logo_dark.svg"
+      alt="DrumScript logo"
+      class="hero-logo"
+    >
+    <h1>For developers</h1>
+    <p>
+      How DrumScript-web works: which code runs when, what it downloads, and how it uses memory.
+    </p>
+    <div class="page-links">
+      <a href="#overview">Overview</a>
+      <a href="#scripts">Scripts</a>
+      <a href="#main-page">Main page</a>
+      <a href="#separate-page">Separate page</a>
+      <a href="#messages">Messages</a>
+      <a href="#memory">Memory</a>
+      <a href="#third-party">Third-party code</a>
+      <a href="#tests">Tests</a>
+    </div>
+  </section>
+
+  <section class="notice" id="overview">
+    <h2>Overview</h2>
+    <p>
+      DrumScript-web is a static site: plain HTML, CSS and JavaScript, with no framework and no build step. It is hosted on GitHub Pages
+      and has no server code. All audio processing happens in the visitor's browser.
+    </p>
+    <ul>
+      <li><strong>Page scripts</strong> run on the browser's main thread. They handle the page: buttons, text, choosing a file and showing
+      results. They do no heavy processing, so the page stays responsive.</li>
+      <li><strong>Web Workers</strong> run on a separate thread and do the heavy processing: Python and DrumScript on the main page, the
+      Demucs model on the separate page. Workers cannot touch the page.</li>
+      <li>The two communicate only by messages, with <code>postMessage()</code>. Large arrays are <em>transferred</em> (moved to the other
+      thread) rather than copied, which keeps memory use down.</li>
+    </ul>
+    <p>
+      Source code: <a href="https://github.com/DrumScript/DrumScript-web" target="_blank" rel="noopener">DrumScript-web on GitHub</a>.
+        The transcription engine is the
+      <a href="https://github.com/DrumScript/DrumScript" target="_blank" rel="noopener">DrumScript</a> Python package.
+    </p>
+  </section>
+
+  <section class="notice" id="scripts">
+    <h2>Which page loads which script</h2>
+    <figure class="diagram dev-diagram" role="img" aria-label="Tree of the scripts each page loads, and the workers they start.">
+<pre>All four pages
+├── gc.zgo.at/count.js       GoatCounter: counts the page view (loaded async)
+├── inline &lt;script&gt;          Theme toggle: light or dark, saved as &quot;ds-theme&quot;
+└── js/version.js            Footer: DrumScript version from PyPI
+
+index.html  (Tempo Detection and Transcribe)
+├── js/audio-io.js           decodeAudioFile(): file to mono Float32Array, 44.1 kHz
+├── js/feature-detect.js     detectCapabilities(), capabilityWarning()
+├── js/version.js
+└── js/main.js               page logic
+      └── starts js/pyodide-worker.js   classic Web Worker: Python and DrumScript
+
+separate.html  (Extract Drums or Bass)
+├── js/feature-detect.js
+├── js/version.js
+└── js/separate.js           page logic (ES module)
+      └── starts js/separate-worker.js  module Web Worker: Demucs model
+
+about.html, faq.html, developer.html
+└── the three shared scripts only; no workers</pre>
+    </figure>
+    <p>
+      On <code>index.html</code>, <code>main.js</code> loads last because it calls functions defined in <code>audio-io.js</code> and
+      <code>feature-detect.js</code>. These are classic scripts, so their functions are globals. <code>separate.js</code> is an ES module,
+      so its variables are private to it.
+    </p>
+  </section>
+
+  <section class="notice" id="main-page">
+    <h2>What runs when: Tempo Detection and Transcribe</h2>
+    <figure class="diagram dev-diagram" role="img" aria-label="Sequence of what runs on the main page, from opening the page to leaving it.">
+<pre>PAGE OPENS
+main.js boot()
+├── detectCapabilities()             a required feature missing? show a warning and stop
+└── nothing heavy is loaded yet
+
+USER CHOOSES A FILE
+main.js handleFile()
+├── clearOutput()                    old results removed, old download links revoked
+├── decodeAudioFile()                the browser decodes WAV or MP3
+├── over 20 minutes? refuse          over 10 minutes? warn
+└── ensureWorker()                   starts loading Python in the background
+    pyodide-worker.js initPyodide()
+    ├── Pyodide 0.26.4 from jsDelivr
+    ├── numpy, scipy, scikit-learn and others from the Pyodide CDN
+    ├── each pure-Python package from PyPI with micropip, deps=False; drumscript last
+    ├── stand-ins for packages that cannot run in WebAssembly (numba, soundfile ...)
+    └── posts &quot;ready&quot;
+
+USER PRESSES &quot;Detect Tempo&quot; OR &quot;Transcribe&quot;
+main.js handleTempo() / handleTranscribe()
+├── confirmMemoryUse()               first run only: memory notice, Continue or Go back
+├── ensureWorker()                   waits for &quot;ready&quot;; restarts Python if it was closed
+├── callWorker(&quot;tempo&quot; | &quot;transcribe&quot;, audio, time signature)
+│   pyodide-worker.js onmessage
+│   ├── runTempo(): normalise_audio, estimate_tempo
+│   ├── runTranscribe(): detect_onsets, classify, notation; PDF, JSON, MIDI
+│   │   └── output bytes transferred to the page, not copied
+│   └── finally: cleanupAfterRun()   deletes the run&#x27;s Python variables and files
+├── results shown; each file becomes a Blob URL for its download link
+├── setResultUrls()                  the previous run&#x27;s Blob URLs are revoked
+└── scheduleIdleRelease()            Python is closed after 10 minutes without use
+
+USER LEAVES THE PAGE
+└── pagehide: Blob URLs revoked, worker terminated
+    pageshow from the back/forward cache: the page reloads</pre>
+    </figure>
+    <p>
+      <code>callWorker()</code> gives each request an <code>id</code> and stores a Promise for it. When the worker replies with the same
+      <code>id</code>, the Promise resolves with the result or rejects with the error.
+    </p>
+  </section>
+
+  <section class="notice" id="separate-page">
+    <h2>What runs when: Extract Drums or Bass</h2>
+    <figure class="diagram dev-diagram" role="img" aria-label="Sequence of what runs on the separate page, from opening the page to leaving it.">
+<pre>PAGE OPENS
+separate.js boot()
+├── detectCapabilities()             a required feature missing? show a warning and stop
+├── refreshModelStore()              Cache API: is the model stored?
+└── no worker is started yet
+
+USER PRESSES &quot;Separate&quot;
+├── preflight(file)
+│   ├── over 500 MB or 20 minutes? refuse
+│   ├── probeDuration()              reads the length from an &lt;audio&gt; element
+│   └── notes: memory (first run), over 10 minutes, memory 4 GB or less,
+│       phone or tablet, first model download   →   Continue or Go back
+├── ensureWorker()                   starts separate-worker.js
+│   └── imports ONNX Runtime Web 1.21.0 and demucs-web 1.0.2 from jsDelivr, posts &quot;ready&quot;
+├── decodeStereo()                   the browser decodes to two Float32Arrays, 44.1 kHz
+├── runSeparation(left, right, format, target)        arrays transferred to the worker
+│   separate-worker.js onmessage
+│   ├── ensureModel()
+│   │   ├── pickBackend()            WebGPU if available, otherwise WebAssembly
+│   │   └── loadModelBuffer()        from the Cache API, or from Hugging Face and then stored
+│   ├── processor.separate()         Demucs returns four stems: drums, bass, other, vocals
+│   ├── stems[target]                the drum or bass stem
+│   ├── mixIntoFirst()               the other three stems added into one backing track
+│   ├── peakOf()                     both outputs turned down equally if either would clip
+│   ├── releaseModel()               model session released before encoding
+│   ├── encodeStem() x2              WAV, or MP3 at 320 kbps (encoder loaded only for MP3)
+│   └── posts &quot;result&quot; with two Blobs
+├── recycleWorker()                  worker terminated, which frees all of its memory
+└── showResults()                    players and download links, e.g. song_bass.wav
+
+USER PRESSES &quot;Cancel&quot;
+└── the run&#x27;s Promise is rejected and the worker is terminated
+
+USER PRESSES &quot;Remove downloaded model&quot;
+└── caches.delete(&quot;drumscript-models-v1&quot;)
+
+USER LEAVES THE PAGE
+└── pagehide: Blob URLs revoked, worker terminated</pre>
+    </figure>
+  </section>
+
+  <section class="notice" id="messages">
+    <h2>Messages between pages and workers</h2>
+    <div class="table-scroll faq-item">
+      <table>
+        <thead>
+          <tr><th>Direction</th><th>Message</th><th>Meaning</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>main.js to pyodide-worker.js</td><td><code>{id, action: "init"}</code></td><td>Load Pyodide and DrumScript</td></tr>
+          <tr><td>main.js to pyodide-worker.js</td><td><code>{id, action: "tempo" | "transcribe", payload}</code></td><td>Run on the
+          audio in <code>payload.audioData</code></td></tr>
+          <tr><td>pyodide-worker.js to main.js</td><td><code>{type: "status" | "ready"}</code></td><td>Progress text; set-up finished</td></tr>
+          <tr><td>pyodide-worker.js to main.js</td><td><code>{id, result}</code> or <code>{id, error}</code></td><td>Answer to a
+          request</td></tr>
+          <tr><td>separate.js to separate-worker.js</td><td><code>{action: "separate", left, right, format, target}</code></td><td>Separate
+          the song; <code>target</code> is drums or bass</td></tr>
+          <tr><td>separate-worker.js to separate.js</td><td><code>{type: "ready" | "status" | "progress"}</code></td><td>Imports loaded;
+          progress text; fraction done</td></tr>
+          <tr><td>separate-worker.js to separate.js</td><td><code>{type: "result" | "error"}</code></td><td>Two Blobs and run details, or an
+          error message</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="notice" id="memory">
+    <h2>How the site uses memory</h2>
+    <p>
+      A web page cannot set a hard limit on how much memory or swap the computer gives it; the browser and the operating system decide that,
+      on every operating system. What the site can do is control when memory is used, how much work it accepts, and when memory is released.
+    </p>
+    <ul>
+      <li><strong>Nothing heavy loads until it is needed:</strong> Python loads only when a file is chosen; the separation engine only when
+      <strong>Separate</strong> is pressed.</li>
+      <li><strong>Input limits:</strong> memory use grows with song length, so files longer than 20 minutes are refused on both pages, and
+      files over 500 MB are refused on the separate page.</li>
+      <li><strong>Confirmation:</strong> before the first run, a notice says that a run can use up to 5 GB of memory and may use swap. The
+      separate page also asks to confirm for songs over 10 minutes, devices that report 4 GB of memory or less (Chrome and Edge report
+      this), phones and tablets, and the first model download.</li>
+      <li><strong>After a transcription:</strong> the run's Python variables and output files are deleted and the garbage collector runs.
+      Python itself is closed after 10 minutes without use.</li>
+      <li><strong>After a separation:</strong> the model session is released before encoding, and the worker is terminated after the run,
+      which frees everything it held, including WebGPU and WebAssembly memory.</li>
+      <li><strong>Download links:</strong> each result is a Blob URL, which holds its file in memory until revoked. Old links are revoked
+      on each new run, on a new file and when the page is left.</li>
+      <li><strong>Leaving the page:</strong> workers are terminated. A page restored from the back/forward cache is reloaded, so it does not
+      bring back old workers.</li>
+    </ul>
+    <div class="table-scroll faq-item">
+      <table>
+        <thead>
+          <tr><th>Setting</th><th>Value</th><th>File</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Longest file accepted</td><td>20 minutes</td><td><code>MAX_MINUTES</code> in main.js and separate.js</td></tr>
+          <tr><td>Warning for long files</td><td>10 minutes</td><td><code>WARN_MINUTES</code> in main.js and separate.js</td></tr>
+          <tr><td>Largest file accepted (separation)</td><td>500 MB</td><td><code>MAX_FILE_MB</code> in separate.js</td></tr>
+          <tr><td>Low memory warning</td><td>4 GB or less</td><td><code>LOW_MEMORY_GB</code> in separate.js</td></tr>
+          <tr><td>Python closed after no use</td><td>10 minutes</td><td><code>IDLE_RELEASE_MINUTES</code> in main.js</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="notice" id="third-party">
+    <h2>Third-party code and data</h2>
+    <div class="table-scroll faq-item">
+      <table>
+        <thead>
+          <tr><th>What</th><th>Version</th><th>Loaded from</th><th>When</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="https://pyodide.org/" target="_blank" rel="noopener">Pyodide</a> and its packages
+            (numpy, scipy, scikit-learn, pyyaml, msgpack, lzma, pillow, micropip)</td>
+            <td>0.26.4</td><td>jsDelivr</td><td>Main page, when a file is chosen</td>
+          </tr>
+          <tr><td>DrumScript and pure-Python packages (librosa, music21, reportlab, mido, pretty-midi and others)</td><td>DrumScript: latest
+          release</td><td>PyPI</td><td>Main page, when a file is chosen</td></tr>
+          <tr><td><a href="https://onnxruntime.ai/" target="_blank" rel="noopener">ONNX Runtime Web</a></td><td>1.21.0</td><td>jsDelivr</td>
+            <td>Separate page,
+          when Separate is pressed</td></tr>
+          <tr><td><a href="https://github.com/timcsy/demucs-web" target="_blank" rel="noopener">demucs-web</a></td><td>1.0.2</td><td>jsDelivr</td>
+            <td>Separate page,
+          when Separate is pressed</td></tr>
+          <tr><td>Demucs v4 model (htdemucs, about 180 MB)</td><td>fixed by demucs-web 1.0.2</td><td>Hugging Face</td><td>First separation
+          only; then the browser cache</td></tr>
+          <tr><td><a href="https://github.com/arseneyr/wasm-media-encoders" target="_blank" rel="noopener">wasm-media-encoders</a> (MP3)</td>
+            <td>0.7.0</td>
+          <td>jsDelivr</td><td>Only when MP3 output is chosen</td></tr>
+          <tr><td><a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter</a> count.js</td><td>latest</td><td>gc.zgo.at</td>
+            <td>Every page
+          (see the <a href="faq.html#tracking">FAQ</a>)</td></tr>
+          <tr><td>DrumScript version for the footer</td><td>n/a</td><td>PyPI JSON API</td><td>Every page</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="notice" id="tests">
+    <h2>Tests and running locally</h2>
+    <p>
+      Serve the folder with any local web server, for example <code>python3 -m http.server 3000</code>, and open
+      <code>http://localhost:3000</code>. To run the unit tests (Node.js 20 or later):
+    </p>
+<pre class="code-block">npm ci
+npm test</pre>
+    <p>
+      The tests load each page and script into jsdom, a simulated browser, with Pyodide, ONNX Runtime, the model and all network requests
+      replaced by stand-ins. They run on every pull request. See <a href="https://github.com/DrumScript/DrumScript-web/blob/main/CONTRIBUTING.md"
+      target="_blank" rel="noopener">CONTRIBUTING.md</a> for what each test file covers, the project conventions and the AI policy.
+    </p>
+  </section>
+
+  <!-- ====== Footer ====== -->
+  <footer>
+    <div class="footer-actions">
+      <a
+        class="btn-outline"
+        href="https://github.com/DrumScript/DrumScript-web/issues/new"
+        target="_blank"
+        rel="noopener"
+      >
+        <!-- Issue icon (Octicons, MIT licence) -->
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/>
+          <path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Z"/>
+        </svg>
+        Report an issue
+      </a>
+    </div>
+    <nav class="footer-nav" aria-label="Site pages">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="faq.html">FAQ</a>
+      <a href="about.html#contact">Contact</a>
+    </nav>
+    <a
+      href="https://github.com/DrumScript/DrumScript"
+      target="_blank"
+      rel="noopener"
+    >DrumScript</a>
+    <span id="ds-version"></span>
+    &middot; Apache-2.0
+  </footer>
+
+  <!-- ====== Scripts ====== -->
+  <!-- Theme toggle: same logic and storage key as index.html -->
+  <script>
+    "use strict";
+    (function () {
+      var root = document.documentElement;
+      var toggle = document.getElementById("theme-toggle");
+      var logo = document.getElementById("hero-logo");
+
+      // Logo paths per theme
+      var logos = {
+        dark: "assets/logo_dark.svg",
+        light: "assets/logo_light.png",
+      };
+
+      // Icons for the toggle button
+      var icons = { dark: "☀", light: "☾" };
+
+      function applyTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        toggle.textContent = icons[theme];
+        logo.src = logos[theme];
+        try {
+          localStorage.setItem("ds-theme", theme);
+        } catch (_) {
+          // storage unavailable
+        }
+      }
+
+      // On load: check saved preference, else default to dark
+      var saved = null;
+      try {
+        saved = localStorage.getItem("ds-theme");
+      } catch (_) {
+        // storage unavailable
+      }
+      if (saved === "light" || saved === "dark") {
+        applyTheme(saved);
+      } else {
+        applyTheme("dark");
+      }
+
+      toggle.addEventListener("click", function () {
+        var current = root.getAttribute("data-theme");
+        applyTheme(current === "light" ? "dark" : "light");
+      });
+    })();
+  </script>
+
+  <script src="js/version.js"></script>
+</body>
+</html>

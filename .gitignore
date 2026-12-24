@@ -28,3 +28,10 @@ _site/
 .development/
 .archive/
 test_audio/
+
+# Unused assets
+assets/drumscript_pattern_sentryio__style__12*
+assets/logo_dark.png
+assets/logo_light.svg
+assets/pattern_tile_dark.png
+assets/pattern_tile_light.png
