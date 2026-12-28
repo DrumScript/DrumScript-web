@@ -25,7 +25,18 @@
 
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="has-banner">
+
+  <!-- ====== Announcement banner ====== -->
+  <div class="announcement" id="dev-banner" role="note" aria-label="In development">
+    <p class="announcement-text">
+      <strong>In development:</strong> results will contain mistakes. Runs DrumScript
+      <span class="ds-version-inline">(latest release)</span> from PyPI, always the current release.
+      <a href="https://github.com/DrumScript/DrumScript/issues/new?template=submit_results.yml" target="_blank" rel="noopener">Send
+      transcription feedback to DrumScript</a>
+    </p>
+    <button class="announcement-close" id="dev-banner-close" type="button" aria-label="Hide this notice" title="Hide">&times;</button>
+  </div>
 
   <!-- ====== Theme toggle ====== -->
   <button
@@ -94,7 +105,8 @@
     </p>
   </section>
 
-  <!-- ====== In development ====== -->
+  <!--
+  ====== In development (previous version) ======
   <aside class="dev-banner" role="note" aria-label="In development">
     <p>
       <strong>In development:</strong> results will contain mistakes. Runs DrumScript
@@ -103,6 +115,7 @@
       transcription feedback to DrumScript</a>.
     </p>
   </aside>
+  -->
 
   <!-- ====== Pyodide loading status ====== -->
   <div id="status-banner">Loading Python runtime...</div>
