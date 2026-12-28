@@ -11,6 +11,7 @@
 (function () {
   var el = document.getElementById("ds-version");
   if (!el) return;
+  var inline = document.querySelectorAll(".ds-version-inline");
 
   var PYPI_URL = "https://pypi.org/pypi/drumscript/json";
 
@@ -24,6 +25,9 @@
       if (el.dataset.source === "installed") return;
       el.textContent = "v" + data.info.version;
       el.dataset.source = "pypi";
+      for (var i = 0; i < inline.length; i++) {
+        if (inline[i].dataset.source !== "installed") inline[i].textContent = "v" + data.info.version;
+      }
     })
     .catch(function (err) {
       console.warn("[version] could not read version from PyPI", err);
