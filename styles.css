@@ -1072,3 +1072,82 @@ button.btn-outline:hover:not(:disabled) {
 .feedback-note a {
   color: var(--accent);
 }
+
+/* --- Announcement banner (all pages, as in the DrumScript docs) --- */
+:root {
+  --banner-bg: var(--accent);
+  --banner-text: #111113;
+  --banner-h: 0px;
+}
+
+:root[data-theme="light"] {
+  --banner-text: #FFFFFF;
+}
+
+.announcement {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  align-self: stretch;
+  width: auto;
+  margin: 0 -1rem clamp(0.5rem, 1.5vh, 1rem);
+  padding: 0.6rem 3.25rem 0.6rem 1.25rem;
+  box-sizing: border-box;
+  background: var(--banner-bg);
+  color: var(--banner-text);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.announcement[hidden] {
+  display: none;
+}
+
+.announcement-text {
+  margin: 0;
+  max-width: none;
+}
+
+.announcement strong {
+  color: inherit;
+}
+
+.announcement a,
+.announcement a:visited {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.announcement a:hover {
+  opacity: 0.85;
+}
+
+.announcement-close {
+  position: absolute;
+  top: 50%;
+  right: 0.75rem;
+  transform: translateY(-50%);
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.announcement-close:hover,
+.announcement-close:focus-visible {
+  background: rgba(0, 0, 0, 0.12);
+}
+
+body.has-banner .theme-toggle,
+body.has-banner .gh-link {
+  position: absolute;
+  top: calc(var(--banner-h) + 1rem);
+}
