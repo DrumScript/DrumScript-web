@@ -84,6 +84,8 @@ async function openPage({
       window.URL.createObjectURL = () => "blob:test";
       window.URL.revokeObjectURL = (url) => state.revoked.push(url);
       window.goatcounter = { count: (vars) => state.events.push(JSON.parse(JSON.stringify(vars))) };
+      state.opened = [];
+      window.open = (url) => state.opened.push(url);
       Object.defineProperty(window.navigator, "storage", {
         value: { estimate: async () => ({ quota: storageFreeMb * 1e6, usage: 0 }) },
       });
@@ -368,4 +370,38 @@ test("Cancel while the engine is still starting stops cleanly", async () => {
   assert.equal(worker.terminated, true);
   assert.equal(worker.sent.length, 0);
   assert.equal(page.$("btn-separate").disabled, false);
+});
+
+test("after a separation, feedback goes to DrumScript-web and the rating counts once", async () => {
+  const page = await openPage();
+  chooseFile(page, { name: "My Song.wav" });
+  page.document.querySelector('input[name="target"][value="bass"]').checked = true;
+  await startRun(page);
+  await continueRun(page);
+  finishRun(page, "bass");
+  await waitFor(() => page.$("status-banner").textContent === "Done");
+  assert.equal(page.$("feedback").hidden, false);
+  page.$("btn-thumb-up").click();
+  page.$("btn-thumb-down").click();
+  assert.deepEqual(page.state.events.filter((e) => e.path.startsWith("feedback-")).map((e) => e.path), ["feedback-separation-useful"]);
+  const text = page.$("feedback-text");
+  text.value = "Guitar can still be heard in the bass stem";
+  text.dispatchEvent(new page.window.Event("input"));
+  page.$("btn-feedback-github").click();
+  const url = new URL(page.state.opened[0]);
+  assert.equal(url.origin + url.pathname, "https://github.com/DrumScript/DrumScript-web/issues/new");
+  assert.match(url.searchParams.get("body"), /Part extracted: bass/);
+  assert.match(url.searchParams.get("body"), /Guitar can still be heard/);
+  assert.doesNotMatch(page.state.opened[0], /My(%20|\+| )Song/);
+});
+
+test("choosing a new file hides the previous feedback box", async () => {
+  const page = await openPage();
+  chooseFile(page);
+  await startRun(page);
+  await continueRun(page);
+  finishRun(page, "drums");
+  await waitFor(() => page.$("status-banner").textContent === "Done");
+  chooseFile(page, { name: "Other.wav" });
+  assert.equal(page.$("feedback").hidden, true);
 });

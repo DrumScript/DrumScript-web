@@ -107,6 +107,14 @@
     </p>
   </section>
 
+  <!-- ====== In development ====== -->
+  <aside class="dev-banner" role="note" aria-label="In development">
+    <p>
+      <strong>In development.</strong> DrumScript-web is a public alpha: results will contain mistakes and features may change.
+      <a href="about.html#status">Read more</a>
+    </p>
+  </aside>
+
   <!-- ====== Status ====== -->
   <div id="status-banner">Choose a WAV or MP3 file</div>
 
@@ -192,6 +200,36 @@
   <section class="output-panel" id="output-panel">
     <h2>Results</h2>
     <div id="output-content"></div>
+  </section>
+
+  <!-- ====== Feedback ====== -->
+  <section class="feedback" id="feedback" hidden aria-labelledby="feedback-title">
+    <h3 id="feedback-title">Was this separation useful?</h3>
+    <div class="feedback-rating" role="group" aria-label="Rate this result">
+      <button class="btn-outline feedback-thumb" id="btn-thumb-up" type="button" aria-pressed="false" title="Useful">
+        <span aria-hidden="true">&#128077;</span> Yes
+      </button>
+      <button class="btn-outline feedback-thumb" id="btn-thumb-down" type="button" aria-pressed="false" title="Not useful">
+        <span aria-hidden="true">&#128078;</span> No
+      </button>
+      <span class="feedback-thanks" id="feedback-thanks" aria-live="polite"></span>
+    </div>
+    <label class="feedback-label" for="feedback-text">What was right or wrong? (optional)</label>
+    <textarea
+      id="feedback-text"
+      rows="3"
+      maxlength="2000"
+      placeholder="For example: guitar can still be heard in the bass stem, or the backing track sounds thin."
+    ></textarea>
+    <div class="feedback-actions">
+      <button class="btn-outline" id="btn-feedback-github" type="button" disabled>Open a GitHub issue</button>
+      <button class="btn-outline" id="btn-feedback-email" type="button" disabled>Send by email</button>
+    </div>
+    <p class="feedback-note">
+      Pressing Yes or No adds one anonymous count; nothing else is sent. Your comment is not sent anywhere until you choose GitHub or email,
+      and you can read and change it there before sending. Comments go to <a href="https://github.com/DrumScript/DrumScript-web"
+      target="_blank" rel="noopener">DrumScript-web</a>. GitHub issues are public, so do not include personal information.
+    </p>
   </section>
 
   <!-- ====== Notices ====== -->

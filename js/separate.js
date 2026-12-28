@@ -44,6 +44,17 @@ const btnPreflightContinue = document.getElementById("btn-preflight-continue");
 const btnPreflightBack = document.getElementById("btn-preflight-back");
 const modelStoreStatus = document.getElementById("model-store-status");
 const btnRemoveModel = document.getElementById("btn-remove-model");
+const feedbackEl = document.getElementById("feedback");
+const btnThumbUp = document.getElementById("btn-thumb-up");
+const btnThumbDown = document.getElementById("btn-thumb-down");
+const feedbackThanks = document.getElementById("feedback-thanks");
+const feedbackText = document.getElementById("feedback-text");
+const btnFeedbackGithub = document.getElementById("btn-feedback-github");
+const btnFeedbackEmail = document.getElementById("btn-feedback-email");
+const FEEDBACK_EMAIL = "hello.drumscript@gmail.com";
+const WEB_ISSUE_URL = "https://github.com/DrumScript/DrumScript-web/issues/new";
+let lastRun = null;
+let feedbackRating = null;
 
 let selectedFile = null;
 let workerReady = false;
@@ -371,6 +382,7 @@ function setOutputFormatFromFile(file) {
 function chooseFile(file) {
   if (!file) return;
   selectedFile = file;
+  hideFeedback();
   fileNameEl.textContent = file.name;
   setOutputFormatFromFile(file);
   updateButton();
@@ -528,6 +540,87 @@ outputContent.addEventListener("click", (e) => {
   countEvent(`download-${part}-${ext}`, `Download ${part.replace(/-/g, " ")} ${ext.toUpperCase()}`);
 });
 
+// ------------------------------------------------------------------
+// Feedback on a result
+// ------------------------------------------------------------------
+function showFeedback(run) {
+  lastRun = run;
+  feedbackRating = null;
+  btnThumbUp.disabled = false;
+  btnThumbDown.disabled = false;
+  btnThumbUp.setAttribute("aria-pressed", "false");
+  btnThumbDown.setAttribute("aria-pressed", "false");
+  feedbackThanks.textContent = "";
+  updateFeedbackButtons();
+  feedbackEl.hidden = false;
+}
+
+function hideFeedback() {
+  feedbackEl.hidden = true;
+  lastRun = null;
+}
+
+function rateResult(rating) {
+  if (feedbackRating || !lastRun) return;
+  feedbackRating = rating;
+  btnThumbUp.setAttribute("aria-pressed", String(rating === "useful"));
+  btnThumbDown.setAttribute("aria-pressed", String(rating === "not-useful"));
+  btnThumbUp.disabled = true;
+  btnThumbDown.disabled = true;
+  countEvent(`feedback-separation-${rating}`, `Separation rated ${rating.replace("-", " ")} (${lastRun.target})`);
+  feedbackThanks.textContent = "Thank you. Your rating was counted anonymously.";
+  updateFeedbackButtons();
+}
+
+function updateFeedbackButtons() {
+  const hasContent = feedbackText.value.trim().length > 0 || feedbackRating !== null;
+  btnFeedbackGithub.disabled = !hasContent;
+  btnFeedbackEmail.disabled = !hasContent;
+}
+
+function feedbackDetails() {
+  const versionEl = document.getElementById("ds-version");
+  const lines = [
+    "Tool: DrumScript-web (Extract Drums or Bass)",
+    `Part extracted: ${lastRun.target}`,
+    `Output format: ${lastRun.format.toUpperCase()}`,
+    `Backend: ${lastRun.backend}`,
+    `DrumScript version shown on the page: ${(versionEl && versionEl.textContent) || "unknown"}`,
+  ];
+  if (feedbackRating) lines.push(`Rating: ${feedbackRating.replace("-", " ")}`);
+  lines.push(`Browser: ${navigator.userAgent}`);
+  return lines;
+}
+
+function githubFeedbackUrl() {
+  const comment = feedbackText.value.trim();
+  const body = ["## Feedback", "", comment || "(no comment)", "", "## Details", ""]
+    .concat(feedbackDetails().map((l) => `- ${l}`)).join("\n");
+  const params = new URLSearchParams();
+  params.set("title", `[FEEDBACK] Separation (${lastRun.target}): ${comment ? comment.slice(0, 60) : "rating"}`);
+  params.set("body", body);
+  return `${WEB_ISSUE_URL}?${params.toString()}`;
+}
+
+function emailFeedbackUrl() {
+  const body = [feedbackText.value.trim() || "(no comment)", "", "---"].concat(feedbackDetails()).join("\n");
+  return `mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent(`DrumScript-web feedback: separation (${lastRun.target})`)}`
+    + `&body=${encodeURIComponent(body)}`;
+}
+
+btnThumbUp.addEventListener("click", () => rateResult("useful"));
+btnThumbDown.addEventListener("click", () => rateResult("not-useful"));
+feedbackText.addEventListener("input", updateFeedbackButtons);
+btnFeedbackGithub.addEventListener("click", () => {
+  if (lastRun) window.open(githubFeedbackUrl(), "_blank", "noopener");
+});
+btnFeedbackEmail.addEventListener("click", () => {
+  if (!lastRun) return;
+  const link = document.createElement("a");
+  link.href = emailFeedbackUrl();
+  link.click();
+});
+
 function formatBytes(bytes) {
   return `${(bytes / 1e6).toFixed(1)} MB`;
 }
@@ -585,6 +678,7 @@ btnSeparate.addEventListener("click", async () => {
   if (!selectedFile || !featuresOk || busy) return;
   busy = true;
   cancelled = false;
+  hideFeedback();
   btnSeparate.disabled = true;
   btnRemoveModel.disabled = true;
 
@@ -625,6 +719,7 @@ btnSeparate.addEventListener("click", async () => {
     // showResults(baseName, result.drums, result.backing, timings);
     // showResults(baseName, result.drumsBlob, result.backingBlob, timings);
     showResults(baseName, result.stemBlob, result.backingBlob, timings);
+    showFeedback({ target, backend: timings.backend, format: timings.format === "mp3" ? "mp3" : "wav" });
     setStatus("Done", "ready");
     // countEvent("separation-complete", `Separation complete (${timings.backend}, ${timings.format === "mp3" ? "mp3" : "wav"})`);
     countEvent("separation-complete", `Separation complete (${target}, ${timings.backend}, ${timings.format === "mp3" ? "mp3" : "wav"})`);
