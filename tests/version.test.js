@@ -47,3 +47,14 @@ test("version.js leaves the footer empty when PyPI cannot be reached", async () 
   await new Promise((resolve) => setTimeout(resolve, 20));
   assert.equal(page.document.getElementById("ds-version").textContent, "");
 });
+
+test("version.js also fills the in-page version on the main page", async () => {
+  const page = loadPage("index.html", {
+    beforeScripts(window) {
+      window.fetch = async () => ({ ok: true, json: async () => ({ info: { version: "0.4.0" } }) });
+    },
+  });
+  page.runScript("js/version.js");
+  const inline = page.document.querySelector(".ds-version-inline");
+  await waitFor(() => inline.textContent === "v0.4.0");
+});

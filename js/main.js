@@ -24,6 +24,13 @@ const preflightEl = document.getElementById("preflight");
 const preflightList = document.getElementById("preflight-list");
 const btnPreflightContinue = document.getElementById("btn-preflight-continue");
 const btnPreflightBack = document.getElementById("btn-preflight-back");
+const feedbackEl = document.getElementById("feedback");
+const btnThumbUp = document.getElementById("btn-thumb-up");
+const btnThumbDown = document.getElementById("btn-thumb-down");
+const feedbackThanks = document.getElementById("feedback-thanks");
+const feedbackText = document.getElementById("feedback-text");
+const btnFeedbackGithub = document.getElementById("btn-feedback-github");
+const btnFeedbackEmail = document.getElementById("btn-feedback-email");
 
 // ------------------------------------------------------------------
 // 2. State
@@ -51,6 +58,10 @@ let resolveWorkerReady = null;
 let rejectWorkerReady = null;
 let idleTimer = null;
 let memoryNoticeAccepted = false;
+const FEEDBACK_EMAIL = "hello.drumscript@gmail.com";
+const RESULTS_ISSUE_URL = "https://github.com/DrumScript/DrumScript/issues/new";
+let lastRun = null;
+let feedbackRating = null;
 
 // ------------------------------------------------------------------
 // 3. Worker setup
@@ -75,6 +86,7 @@ function initWorker() {
     // Worker finished initialising
     if (msg.type === "ready") {
       workerReady = true;
+      if (msg.drumscriptVersion) showInstalledVersion(msg.drumscriptVersion);
       // statusBanner.textContent =
       //   "Ready -- upload an audio file to begin.";
       statusBanner.textContent = audioData
@@ -113,6 +125,18 @@ function initWorker() {
  * Send a message to the worker and return a Promise that
  * resolves when the worker replies with the matching id.
  */
+function showInstalledVersion(version) {
+  const targets = [document.getElementById("ds-version")].concat(
+    Array.prototype.slice.call(document.querySelectorAll(".ds-version-inline"))
+  );
+  for (const el of targets) {
+    if (!el) continue;
+    el.textContent = "v" + version;
+    el.dataset.source = "installed";
+    el.title = "Installed from PyPI when Python loaded";
+  }
+}
+
 function ensureWorker() {
   if (!worker) initWorker();
   return workerReadyPromise;
@@ -260,6 +284,7 @@ async function handleTempo() {
   if (!(await confirmMemoryUse())) return;
 
   disableButtons();
+  hideFeedback();
   showProgress(30);
 
   try {
@@ -280,6 +305,7 @@ async function handleTempo() {
       "</div>"
     );
     countEvent("tempo-complete", "Tempo detection complete");
+    showFeedback({ action: "tempo", bpm: result.bpm });
   } catch (err) {
     countEvent("tempo-error", "Tempo detection error");
     showOutput(
@@ -306,6 +332,7 @@ async function handleTranscribe() {
   const timeSig = timeSigEl ? timeSigEl.value : "4/4";
 
   disableButtons();
+  hideFeedback();
   showProgress(20);
 
   try {
@@ -386,6 +413,13 @@ async function handleTranscribe() {
     showOutput(html);
     setResultUrls(newUrls);
     countEvent("transcribe-complete", "Transcription complete (" + timeSig + ")");
+    showFeedback({
+      action: "transcribe",
+      timeSig: timeSig,
+      bpm: result.tempo,
+      numOnsets: result.numOnsets,
+      numEvents: result.numEvents,
+    });
   } catch (err) {
     countEvent("transcribe-error", "Transcription error");
     showOutput(
@@ -445,7 +479,99 @@ function clearOutput() {
   setResultUrls([]);
   outputContent.innerHTML = "";
   outputPanel.classList.remove("visible");
+  hideFeedback();
 }
+
+// ------------------------------------------------------------------
+// Feedback on a result
+// ------------------------------------------------------------------
+
+function showFeedback(run) {
+  lastRun = run;
+  feedbackRating = null;
+  btnThumbUp.disabled = false;
+  btnThumbDown.disabled = false;
+  btnThumbUp.setAttribute("aria-pressed", "false");
+  btnThumbDown.setAttribute("aria-pressed", "false");
+  feedbackThanks.textContent = "";
+  updateFeedbackButtons();
+  feedbackEl.hidden = false;
+}
+
+function hideFeedback() {
+  feedbackEl.hidden = true;
+  lastRun = null;
+}
+
+function rateResult(rating) {
+  if (feedbackRating || !lastRun) return;
+  feedbackRating = rating;
+  btnThumbUp.setAttribute("aria-pressed", String(rating === "useful"));
+  btnThumbDown.setAttribute("aria-pressed", String(rating === "not-useful"));
+  btnThumbUp.disabled = true;
+  btnThumbDown.disabled = true;
+  countEvent("feedback-transcription-" + rating, "Transcription rated " + rating.replace("-", " "));
+  feedbackThanks.textContent = "Thank you. Your rating was counted anonymously.";
+  updateFeedbackButtons();
+}
+
+function updateFeedbackButtons() {
+  const hasContent = feedbackText.value.trim().length > 0 || feedbackRating !== null;
+  btnFeedbackGithub.disabled = !hasContent;
+  btnFeedbackEmail.disabled = !hasContent;
+}
+
+function feedbackDetails() {
+  const versionEl = document.getElementById("ds-version");
+  const lines = [];
+  lines.push("Tool: DrumScript-web (" + (lastRun.action === "tempo" ? "Detect Tempo" : "Transcribe") + ")");
+  lines.push("DrumScript version: " + ((versionEl && versionEl.textContent) || "unknown"));
+  if (lastRun.timeSig) lines.push("Time signature: " + lastRun.timeSig);
+  if (typeof lastRun.bpm === "number") lines.push("Detected tempo: " + lastRun.bpm.toFixed(1) + " BPM");
+  if (typeof lastRun.numOnsets === "number") lines.push("Onsets detected: " + lastRun.numOnsets);
+  if (typeof lastRun.numEvents === "number") lines.push("Events classified: " + lastRun.numEvents);
+  if (feedbackRating) lines.push("Rating: " + feedbackRating.replace("-", " "));
+  lines.push("Browser: " + navigator.userAgent);
+  return lines;
+}
+
+function feedbackComment() {
+  return feedbackText.value.trim();
+}
+
+function githubFeedbackUrl() {
+  const details = feedbackDetails();
+  const comment = feedbackComment();
+  const params = new URLSearchParams();
+  params.set("template", "submit_results.yml");
+  params.set("title", "[RESULTS] DrumScript-web: " + (comment ? comment.slice(0, 60) : "feedback on a " + lastRun.action + " result"));
+  params.set("summary", comment || "Feedback from DrumScript-web.");
+  params.set("command-run", "DrumScript-web in the browser (Pyodide), " + details[0].replace("Tool: DrumScript-web ", ""));
+  params.set("environment", details.filter((l) => /^(DrumScript version|Browser):/.test(l)).join("\n"));
+  params.set("detection-summary", details.filter((l) => /^(Time signature|Detected tempo|Onsets|Events|Rating):/.test(l)).join("\n"));
+  return RESULTS_ISSUE_URL + "?" + params.toString();
+}
+
+function emailFeedbackUrl() {
+  const body = [feedbackComment() || "(no comment)", "", "---"].concat(feedbackDetails()).join("\n");
+  return "mailto:" + FEEDBACK_EMAIL +
+    "?subject=" + encodeURIComponent("DrumScript-web feedback: " + lastRun.action) +
+    "&body=" + encodeURIComponent(body);
+}
+
+btnThumbUp.addEventListener("click", function () { rateResult("useful"); });
+btnThumbDown.addEventListener("click", function () { rateResult("not-useful"); });
+feedbackText.addEventListener("input", updateFeedbackButtons);
+btnFeedbackGithub.addEventListener("click", function () {
+  if (!lastRun) return;
+  window.open(githubFeedbackUrl(), "_blank", "noopener");
+});
+btnFeedbackEmail.addEventListener("click", function () {
+  if (!lastRun) return;
+  const link = document.createElement("a");
+  link.href = emailFeedbackUrl();
+  link.click();
+});
 
 function countEvent(name, title) {
   if (window.goatcounter && typeof window.goatcounter.count === "function") {

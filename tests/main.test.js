@@ -36,6 +36,14 @@ function loadMainPage({ missingFeature = false } = {}) {
       };
       window.URL.revokeObjectURL = (url) => state.revoked.push(url);
       window.goatcounter = { count: (vars) => state.events.push(vars) };
+      state.opened = [];
+      state.mailto = [];
+      window.open = (url) => state.opened.push(url);
+      const realClick = window.HTMLAnchorElement.prototype.click;
+      window.HTMLAnchorElement.prototype.click = function () {
+        if (String(this.href).startsWith("mailto:")) return state.mailto.push(this.href);
+        return realClick.call(this);
+      };
       const realSetTimeout = window.setTimeout.bind(window);
       window.setTimeout = (fn, ms, ...args) => {
         if (ms >= 60 * 1000) {
@@ -320,4 +328,83 @@ test("Python is closed after 10 minutes without use and restarts when needed", a
   await reply(page, restarted, "tempo", { bpm: 102 });
   await running;
   assert.match(page.document.getElementById("output-content").textContent, /102\.0 BPM/);
+});
+
+async function transcribedPage() {
+  const { page, worker } = await readyPage();
+  const running = page.window.handleTranscribe();
+  await reply(page, worker, "transcribe", TRANSCRIPTION);
+  await running;
+  return { page, worker };
+}
+
+test("the DrumScript version that Python installed is shown on the page and in the footer", async () => {
+  const page = await bootedPage();
+  await loadAudio(page, 30);
+  await waitFor(() => page.state.workers.length === 1);
+  page.state.workers[0].onmessage({ data: { type: "ready", drumscriptVersion: "0.4.1" } });
+  const footer = page.document.getElementById("ds-version");
+  const inline = page.document.querySelector(".ds-version-inline");
+  assert.equal(footer.textContent, "v0.4.1");
+  assert.equal(footer.dataset.source, "installed");
+  assert.equal(inline.textContent, "v0.4.1");
+});
+
+test("every page shows the in-development note", () => {
+  for (const file of ["index.html", "separate.html", "about.html", "faq.html", "developer.html"]) {
+    const html = require("./helpers").readSource(file);
+    assert.match(html, /class="dev-banner"/, file);
+    assert.match(html, /In development[.:]/, file);
+  }
+});
+
+test("the feedback box appears after a transcription and is hidden when a new file is loaded", async () => {
+  const { page } = await transcribedPage();
+  const feedback = page.document.getElementById("feedback");
+  assert.equal(feedback.hidden, false);
+  assert.equal(page.document.getElementById("btn-feedback-github").disabled, true);
+  await loadAudio(page, 20);
+  assert.equal(feedback.hidden, true);
+});
+
+test("Yes or No counts one anonymous event and cannot be counted twice", async () => {
+  const { page } = await transcribedPage();
+  const before = page.state.events.length;
+  page.document.getElementById("btn-thumb-down").click();
+  page.document.getElementById("btn-thumb-up").click();
+  const added = page.state.events.slice(before).map((e) => e.path);
+  assert.deepEqual(added, ["feedback-transcription-not-useful"]);
+  assert.equal(page.document.getElementById("btn-thumb-down").getAttribute("aria-pressed"), "true");
+  assert.match(page.document.getElementById("feedback-thanks").textContent, /counted anonymously/);
+});
+
+test("a comment is only sent when the user opens GitHub, and goes to DrumScript's Submit results form", async () => {
+  const { page } = await transcribedPage();
+  const text = page.document.getElementById("feedback-text");
+  text.value = "The snare on beat 2 was missed";
+  text.dispatchEvent(new page.window.Event("input"));
+  assert.equal(page.state.opened.length, 0);
+  page.document.getElementById("btn-feedback-github").click();
+  assert.equal(page.state.opened.length, 1);
+  const url = new URL(page.state.opened[0]);
+  assert.equal(url.origin + url.pathname, "https://github.com/DrumScript/DrumScript/issues/new");
+  assert.equal(url.searchParams.get("template"), "submit_results.yml");
+  assert.equal(url.searchParams.get("summary"), "The snare on beat 2 was missed");
+  assert.match(url.searchParams.get("detection-summary"), /Detected tempo: 120\.0 BPM/);
+  assert.match(url.searchParams.get("detection-summary"), /Time signature: 4\/4/);
+  assert.doesNotMatch(page.state.opened[0], /beat\.wav/);
+});
+
+test("the email option opens a message to the project address with the comment and details", async () => {
+  const { page } = await transcribedPage();
+  const text = page.document.getElementById("feedback-text");
+  text.value = "Hi-hat written as ride";
+  text.dispatchEvent(new page.window.Event("input"));
+  page.document.getElementById("btn-feedback-email").click();
+  assert.equal(page.state.mailto.length, 1);
+  const mail = page.state.mailto[0];
+  assert.ok(mail.startsWith("mailto:hello.drumscript@gmail.com?subject="));
+  assert.match(decodeURIComponent(mail), /Hi-hat written as ride/);
+  assert.match(decodeURIComponent(mail), /Onsets detected: 32/);
+  assert.doesNotMatch(decodeURIComponent(mail), /beat\.wav/);
 });
