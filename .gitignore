@@ -35,3 +35,7 @@ assets/logo_dark.png
 assets/logo_light.svg
 assets/pattern_tile_dark.png
 assets/pattern_tile_light.png
+
+
+# Local shell scripts (maintainer only)
+scripts/
