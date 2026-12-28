@@ -58,3 +58,26 @@ test("version.js also fills the in-page version on the main page", async () => {
   const inline = page.document.querySelector(".ds-version-inline");
   await waitFor(() => inline.textContent === "v0.4.0");
 });
+
+test("the close button hides the in-development banner for the rest of the visit", () => {
+  const page = pageWithFetch(async () => ({ ok: false, status: 503 }));
+  page.runScript("js/version.js");
+  const banner = page.document.getElementById("dev-banner");
+  assert.equal(banner.hidden, false);
+  page.document.getElementById("dev-banner-close").click();
+  assert.equal(banner.hidden, true);
+  assert.equal(page.document.body.classList.contains("has-banner"), false);
+  assert.equal(page.window.sessionStorage.getItem("ds-dev-banner-hidden"), "1");
+});
+
+test("the in-development banner stays hidden on the next page after it was closed", () => {
+  const page = loadPage("faq.html", {
+    beforeScripts(window) {
+      window.fetch = async () => ({ ok: false, status: 503 });
+      window.console = { ...console, warn() {} };
+      window.sessionStorage.setItem("ds-dev-banner-hidden", "1");
+    },
+  });
+  page.runScript("js/version.js");
+  assert.equal(page.document.getElementById("dev-banner").hidden, true);
+});
