@@ -1,5 +1,6 @@
 // =============================================================
-// version.js : show the DrumScript version in the footer.
+// version.js : show the DrumScript version in the footer, and run the
+// announcement banner at the top of every page.
 //
 // The page installs the latest drumscript release from PyPI, so the
 // latest PyPI version is shown first. On index.html, main.js then
@@ -32,4 +33,47 @@
     .catch(function (err) {
       console.warn("[version] could not read version from PyPI", err);
     });
+})();
+
+(function () {
+  var banner = document.getElementById("dev-banner");
+  if (!banner) return;
+  var closeBtn = document.getElementById("dev-banner-close");
+  var KEY = "ds-dev-banner-hidden";
+  var root = document.documentElement;
+
+  function setHeight() {
+    root.style.setProperty("--banner-h", banner.hidden ? "0px" : banner.offsetHeight + "px");
+  }
+
+  function hide() {
+    banner.hidden = true;
+    document.body.classList.remove("has-banner");
+    setHeight();
+  }
+
+  var hiddenBefore = false;
+  try {
+    hiddenBefore = sessionStorage.getItem(KEY) === "1";
+  } catch (_) {
+    hiddenBefore = false;
+  }
+  if (hiddenBefore) {
+    hide();
+  } else {
+    setHeight();
+  }
+
+  window.addEventListener("resize", setHeight);
+
+  if (closeBtn) {
+    closeBtn.addEventListener("click", function () {
+      hide();
+      try {
+        sessionStorage.setItem(KEY, "1");
+      } catch (_) {
+        return;
+      }
+    });
+  }
 })();

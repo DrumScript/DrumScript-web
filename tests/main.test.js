@@ -353,8 +353,15 @@ test("the DrumScript version that Python installed is shown on the page and in t
 test("every page shows the in-development note", () => {
   for (const file of ["index.html", "separate.html", "about.html", "faq.html", "developer.html"]) {
     const html = require("./helpers").readSource(file);
-    assert.match(html, /class="dev-banner"/, file);
-    assert.match(html, /In development[.:]/, file);
+    // assert.match(html, /class="dev-banner"/, file);
+    // assert.match(html, /In development[.:]/, file);
+    const { JSDOM } = require("jsdom");
+    const doc = new JSDOM(html).window.document;
+    const announcement = doc.getElementById("dev-banner");
+    assert.ok(announcement, file);
+    assert.equal(doc.body.firstElementChild, announcement, file);
+    assert.match(announcement.textContent, /In development:/, file);
+    assert.ok(doc.getElementById("dev-banner-close"), file);
   }
 });
 
