@@ -10,10 +10,14 @@
 │       ├── deploy.yml
 │       └── tests.yml
 ├── .gitignore
-├── about.html
-├── assets
 ├── CODE_OF_CONDUCT.md
 ├── CONTRIBUTING.md
+├── LICENSE
+├── README.md
+├── SECURITY.md
+├── about.html
+├── assets
+├── developer.html
 ├── faq.html
 ├── index.html
 ├── js
@@ -24,11 +28,8 @@
 │   ├── separate-worker.js
 │   ├── separate.js
 │   └── version.js
-├── LICENSE
 ├── package-lock.json
 ├── package.json
-├── README.md
-├── SECURITY.md
 ├── separate.html
 ├── styles.css
 ├── tests
@@ -42,4 +43,4 @@
 │   └── version.test.js
 └── tree.txt
 
-7 directories, 36 files
+7 directories, 37 files
