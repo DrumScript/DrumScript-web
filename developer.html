@@ -64,6 +64,14 @@
     </div>
   </section>
 
+  <!-- ====== In development ====== -->
+  <aside class="dev-banner" role="note" aria-label="In development">
+    <p>
+      <strong>In development.</strong> DrumScript-web is a public alpha: results will contain mistakes and features may change.
+      <a href="about.html#status">Read more</a>
+    </p>
+  </aside>
+
   <section class="notice" id="overview">
     <h2>Overview</h2>
     <p>
@@ -216,7 +224,8 @@ USER LEAVES THE PAGE
           <tr><td>main.js to pyodide-worker.js</td><td><code>{id, action: "init"}</code></td><td>Load Pyodide and DrumScript</td></tr>
           <tr><td>main.js to pyodide-worker.js</td><td><code>{id, action: "tempo" | "transcribe", payload}</code></td><td>Run on the
           audio in <code>payload.audioData</code></td></tr>
-          <tr><td>pyodide-worker.js to main.js</td><td><code>{type: "status" | "ready"}</code></td><td>Progress text; set-up finished</td></tr>
+          <tr><td>pyodide-worker.js to main.js</td><td><code>{type: "status"}</code>, <code>{type: "ready", drumscriptVersion}</code></td>
+          <td>Progress text; set-up finished, with the DrumScript version that micropip installed</td></tr>
           <tr><td>pyodide-worker.js to main.js</td><td><code>{id, result}</code> or <code>{id, error}</code></td><td>Answer to a
           request</td></tr>
           <tr><td>separate.js to separate-worker.js</td><td><code>{action: "separate", left, right, format, target}</code></td><td>Separate

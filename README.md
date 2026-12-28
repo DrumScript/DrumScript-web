@@ -1,7 +1,7 @@
 # DrumScript-web
 
 <!--date_added:tues-10-nov-2026-->
-<!--date_updated: thurs-24-dec-2026-->
+<!--date_updated: tues-22-dec-2026-->
 
 *In development*
 >
@@ -44,6 +44,9 @@ Free browser-based drum transcription and tempo detection. Powered by the [DrumS
 - Python is closed after 10 minutes without use, to free memory
 - A "For developers" page (`developer.html`) explains which code runs when, the messages between pages and workers, memory use and every third-party library
 - Visits and actions are counted with [GoatCounter](https://gc.zgo.at/count.js), without cookies or audio data
+- An "in development" note on every page
+- The DrumScript version that Python installed from PyPI is shown on the main page, so the site visibly runs the current release
+- A feedback box under each result: Yes or No (one anonymous count) and an optional comment sent only if the user chooses GitHub or email. Transcription feedback goes to DrumScript; separation feedback goes to DrumScript-web
 
 ---
 
@@ -141,7 +144,7 @@ Set in `styles.css` and the SVG files in `assets/`:
 
 ### Visit counting
 
-Each page loads GoatCounter's `count.js` from `https://drumscript-web.goatcounter.com/count`. `js/main.js` and `js/separate.js` record these events with `goatcounter.count()`: `tempo-complete`, `tempo-error`, `transcribe-complete`, `transcribe-error`, `download-pdf`, `download-json`, `download-mid`, `separation-complete`, `separation-error`, `separation-cancelled`, `model-removed`, `download-drums-wav`, `download-bass-wav`, `download-backing-no-drums-wav`, `download-backing-no-bass-wav` and the MP3 equivalents. No audio, file names or results are sent. Visits from `localhost` are not counted.
+Each page loads GoatCounter's `count.js` from `https://drumscript-web.goatcounter.com/count`. `js/main.js` and `js/separate.js` record these events with `goatcounter.count()`: `tempo-complete`, `tempo-error`, `transcribe-complete`, `transcribe-error`, `download-pdf`, `download-json`, `download-mid`, `separation-complete`, `separation-error`, `separation-cancelled`, `model-removed`, `feedback-transcription-useful`, `feedback-transcription-not-useful`, `feedback-separation-useful`, `feedback-separation-not-useful`, `download-drums-wav`, `download-bass-wav`, `download-backing-no-drums-wav`, `download-backing-no-bass-wav` and the MP3 equivalents. No audio, file names or results are sent. Visits from `localhost` are not counted.
 
 ---
 

@@ -61,6 +61,14 @@
     </div>
   </section>
 
+  <!-- ====== In development ====== -->
+  <aside class="dev-banner" role="note" aria-label="In development">
+    <p>
+      <strong>In development.</strong> DrumScript-web is a public alpha: results will contain mistakes and features may change.
+      <a href="about.html#status">Read more</a>
+    </p>
+  </aside>
+
   <section class="notice" id="general">
     <h2>General</h2>
     <details class="faq-item" id="what-is-this">
@@ -99,6 +107,34 @@
         <li><strong>Development:</strong> large language model (LLM) tools have been used to help write code. Everything is reviewed and
         tested by a person before it is released.</li>
       </ul>
+    </details>
+    <details class="faq-item" id="version">
+      <summary>Which version of DrumScript does the site use?</summary>
+      <p>
+        The latest release on PyPI. Each time Python loads, the site imports DrumScript from PyPI, the same package that developers install
+        with <code>pip install drumscript</code>. The site does not keep its own copy, so it cannot drift from the current release: an
+        improvement to DrumScript appears here as soon as it is released. The version in use is shown on the main page and at the bottom of
+        every page; on the main page it is the version Python actually installed.
+      </p>
+    </details>
+    <details class="faq-item" id="feedback">
+      <summary>Where do I send feedback?</summary>
+      <ul>
+        <li><strong>A transcription or tempo that is wrong</strong> (missed hits, wrong drums, wrong tempo): this is DrumScript's
+        classification, so send it to DrumScript, with the <strong>feedback box</strong> under the results, or with
+        <a href="https://github.com/DrumScript/DrumScript/issues/new?template=submit_results.yml" target="_blank" rel="noopener">Submit results</a>,
+        <a href="https://github.com/DrumScript/DrumScript/issues" target="_blank" rel="noopener">issues</a>,
+        <a href="https://github.com/DrumScript/DrumScript/pulls" target="_blank" rel="noopener">pull requests</a> or
+        <a href="https://github.com/orgs/DrumScript/discussions" target="_blank" rel="noopener">discussions</a>.</li>
+        <li><strong>A separation result, or a problem with the website</strong>: send it to
+        <a href="https://github.com/DrumScript/DrumScript-web/issues/new/choose" target="_blank" rel="noopener">DrumScript-web</a>, or use
+        the feedback box under the separation results.</li>
+        <li><strong>Anything else</strong>: email <a href="mailto:hello.drumscript@gmail.com">hello.drumscript@gmail.com</a>.</li>
+      </ul>
+      <p>
+        The Yes and No buttons under a result add one anonymous count and send nothing else. A written comment is only sent if you choose
+        GitHub or email, and you can read and change it before sending.
+      </p>
     </details>
     <details class="faq-item" id="accuracy">
       <summary>How accurate is it?</summary>
@@ -434,6 +470,8 @@
         <li><code>download-pdf</code>, <code>download-json</code>, <code>download-mid</code></li>
         <li><code>separation-complete</code> (with drums or bass, backend and format), <code>separation-error</code>,
         <code>separation-cancelled</code>, <code>model-removed</code></li>
+        <li><code>feedback-transcription-useful</code>, <code>feedback-transcription-not-useful</code>,
+        <code>feedback-separation-useful</code>, <code>feedback-separation-not-useful</code> (the Yes and No buttons)</li>
         <li><code>download-drums-wav</code>, <code>download-bass-wav</code>, <code>download-backing-no-drums-wav</code>,
         <code>download-backing-no-bass-wav</code> and the MP3 equivalents</li>
       </ul>
