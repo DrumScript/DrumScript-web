@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: A transcription is wrong (missed hits, wrong drums, wrong tempo)
+    url: https://github.com/DrumScript/DrumScript/issues/new?template=submit_results.yml
+    about: Transcription is done by the DrumScript package. Please report results there so they can improve the engine.
+  - name: Questions and ideas
+    url: https://github.com/orgs/DrumScript/discussions
+    about: Ask a question or share an idea in GitHub Discussions.
+  - name: Security vulnerability
+    url: https://github.com/DrumScript/DrumScript-web/blob/main/SECURITY.md
+    about: Do not open a public issue. Please follow the security policy.
