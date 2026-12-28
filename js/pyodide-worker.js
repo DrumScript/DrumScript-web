@@ -7,7 +7,7 @@
 //   Main -> Worker:  { id, action, payload }
 //   Worker -> Main:  { id, action, result }  or  { id, error }
 //   Worker -> Main:  { type: "status", message }  (progress)
-//   Worker -> Main:  { type: "ready" }             (init done)
+//   Worker -> Main:  { type: "ready", drumscriptVersion }   (init done)
 // ---------------------------------------------------------------
 
 "use strict";
@@ -247,8 +247,19 @@ librosa.util.frame = _frame_wasm_safe
   `);
   console.log("[ds-worker] patched librosa.util.frame");
 
+  let drumscriptVersion = null;
+  try {
+    drumscriptVersion = pyodide.runPython(`
+from importlib.metadata import version as _ds_version
+_ds_version("drumscript")
+    `);
+  } catch (err) {
+    console.warn("[ds-worker] could not read the installed drumscript version", err);
+  }
+
   sendStatus("Ready");
-  self.postMessage({ type: "ready" });
+  // self.postMessage({ type: "ready" });
+  self.postMessage({ type: "ready", drumscriptVersion });
 }
 
 // ------------------------------------------------------------------
