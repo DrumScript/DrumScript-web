@@ -22,8 +22,11 @@ function fakePyodide() {
     },
     loadPackage: async (names) => fake.calls.push({ kind: "loadPackage", names }),
     pyimport: () => ({}),
+    installedVersion: "0.4.0",
     runPython(code) {
       fake.calls.push({ kind: "runPython", code });
+      if (code.includes("importlib.metadata")) return fake.installedVersion;
+      return undefined;
     },
     async runPythonAsync(code) {
       fake.calls.push({ kind: "runPythonAsync", code });
@@ -172,4 +175,11 @@ test("the clean-up Python code deletes every file in the output folder", { skip:
   fs.rmdirSync(outputDir);
   assert.equal(run.status, 0, run.stderr);
   assert.deepEqual(remaining, []);
+});
+
+test("ready reports the DrumScript version that micropip installed", async () => {
+  const worker = await initialised();
+  const ready = worker.context.messages.find((m) => m.message.type === "ready");
+  assert.equal(ready.message.drumscriptVersion, "0.4.0");
+  assert.ok(worker.pyodide.calls.some((c) => c.kind === "runPython" && c.code.includes('version("drumscript")')));
 });
