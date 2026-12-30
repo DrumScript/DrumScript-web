@@ -39,3 +39,4 @@ assets/pattern_tile_light.png
 
 # Local shell scripts (maintainer only)
 scripts/
+_*
